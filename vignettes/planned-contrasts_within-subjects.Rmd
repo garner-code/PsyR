@@ -31,7 +31,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -74,7 +74,7 @@ priming %>%
 
 ## The Analysis
 
-Here we will create the building blocks needed by PsyR to construct SCIs for each contrast. First, we must generate multivariate ANOVA output pertaining to our data. To do so, call `afex::afex_options()` to specify that we want a multivariate analysis. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. `afex::aov_ez()` will take in the `Subject` column to identify subjects, the `ReactionTime` column as the dependent variable, the `priming` dataframe, and the `Prime` column set as within-subjects. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR. 
+Here we will create the building blocks needed by PsyR to construct SCIs for each contrast. First, we must generate multivariate ANOVA output pertaining to our data. To do so, call `afex::afex_options()` to specify that we want a multivariate analysis. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. `afex::aov_ez()` will take in the `Subject` column to identify subjects, the `ReactionTime` column as the dependent variable, the `priming` dataframe, and the `Prime` column set as within-subjects. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR. 
 
 ```{r, aov, message = FALSE, warning = FALSE}
 afex_options(emmeans_model = "multivariate")
@@ -152,7 +152,7 @@ output <- psyci(
 output |> 
   unclass() |> 
   bind_rows() |> 
-  select(contrast, estimate:F_value, p_adj, F_crit, sig, lower, upper) |>
+  select(contrast, estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper) |>
   flextable::flextable() |> 
   flextable::width(j = 1, width = 3, unit = "cm")
 ```
