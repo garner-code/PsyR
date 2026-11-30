@@ -1,0 +1,56 @@
+---
+title: "rescale-contrasts"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{rescale-contrasts}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+bibliography: references.bib
+---
+
+A vignette to ...
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+``` {r, flextable_settings, echo = FALSE}
+flextable::set_flextable_defaults(
+  theme_fun = "theme_apa",
+  table_align = "center",
+  digits = 4
+)
+```
+
+Raw component comparisons, deliberately using different scales
+a_raw <- c(2, -2)
+b_raw <- c(3, -3)
+c_raw <- c(4, -4)
+
+Complete product vector: A varies fastest, then B, then C.
+raw_three_way <- list(
+"A by B by C" = as.vector(outer(
+as.vector(outer(a_raw, b_raw)),
+c_raw
+))
+)
+
+scaled_three_way <- rescale_contrasts(
+raw_three_way,
+mode = "interaction",
+interaction_order = 2
+)
+
+scaled_three_way
+
+$A by B by C
+[1] 1 -1 -1 1 -1 1 1 -1
+three_way_table <- emmeans::contrast(
+emm,
+method = scaled_three_way,
+adjust = "none"
+)
+
+summary(three_way_table, infer = c(TRUE, TRUE))
