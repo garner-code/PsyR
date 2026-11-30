@@ -170,7 +170,7 @@ output |>
   flextable::flextable()
 ```
 
-Here, an SCI has not been calculated for the "FU - Pre" contrast. This is because PsyR has flagged this contrast as polynomial, such that construction of an SCI is inappropriate. To print output detailing how PsyR has produced statistical output, including when it has detected a polynomial contrast, set the "verbose" argument to TRUE. For example:
+Here, an SCI has not been calculated for the "FU - Pre" contrast. This is because PsyR has flagged this contrast as polynomial, such that construction of an SCI is inappropriate. To print text detailing how PsyR has produced statistical output, including when it has detected a polynomial contrast, set the "verbose" argument to TRUE. For example:
 
 ``` {r, verbose_example, eval = FALSE}
 output <- psyci(

@@ -253,7 +253,7 @@ Next, call `psyci()` with the following arguments.
 
 - The method is set as "bf", creating SCIs (estimate ± SE · cc) using the Bonferroni-t procedure.
 
-Note that PsyR will automatically adjust ⍺ per contrast so as to automatically control the FWER at ⍺ = .05. Also note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR will automatically adjust ⍺ per contrast so as to control the FWER at ⍺ = .05. Also note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
 
 ```{r, bon, message = FALSE, warning = FALSE}
 all_fx <- list(win_fx, btwn_fx, int_fx)
@@ -289,9 +289,37 @@ flextable::flextable(display_bon) |>
   flextable::fontsize(j = 3:11, size = 10)
 ```
 
+To check that PsyR has correctly inferred the number of contrasts per family, one can set the "Verbose" argument to TRUE. This will print text detailing how PsyR has produced statistical output, including how many contrasts it has detected per family. For example:
+
+``` {r, verbose_example_planned, eval = FALSE}
+psyci(
+  model = aov_out, 
+  contrast_tables = all_fx, 
+  method = "bf",
+  verbose = TRUE
+)
+
+#> Raw contrast effects and confidence intervals (dependent-variable units)
+#> family  contrast     estimate  SE    df1 df2 F_value F_crit p_adj lower upper
+#> within  Pre - Rest   4.048    0.621   1  87  42.486  5.959 0.000  2.532  5.564
+#> within  Post - FUs  -4.644    0.419   1  87 122.790  5.959 0.000  -5.668 -3.621
+#> within  FU1 - FU2   -1.978    0.357   1  87  30.778  5.959 0.000  -2.848 -1.108
+
+#> Table 1 (within):
+#> Results are averaged over the levels of: Group
+#> PsyR reports `F_value` as the ordinary F(1, df2) contrast statistic.
+#> Family-wise correction assumes current contrasts are: within subject contrasts
+#> PsyR used an alpha rate of: 0.05
+#> PsyR assumed within subject factor(s) are: Session
+#> PsyR found no non-contrast rows to drop.
+#> PsyR Bonferroni confidence intervals and `p_adj` use family_group 'table_1', 
+#> containing k=3 interpretable contrast(s).
+#> Orthogonality: this table is orthogonal to contrast_tables[[2]], contrast_tables[[3]].
+```
+
 ### Post-Hoc SCIs
 
-Using near-identical code, we will now demonstrate the post-hoc method. To run a post-hoc analysis, change the "Method" argument to `"ph"`. A post-hoc method affords greater flexibility by controlling the FWER at the nominal ⍺ regardless of the number of contrasts examined. However, this flexibility comes at the cost of power. Again note that PsyR will automatically adjust ⍺ per contrast so as to automatically control the FWER at ⍺ = .05.
+Using near-identical code, we will now demonstrate the post-hoc method. To run a post-hoc analysis, change the "Method" argument to `"ph"`. A post-hoc method affords greater flexibility by controlling the FWER at the nominal ⍺ regardless of the number of contrasts examined. However, this flexibility comes at the cost of power. Again note that PsyR will automatically adjust ⍺ per contrast so as to control the FWER at ⍺ = .05.
 
 ```{r, psyci, message = FALSE, warning = FALSE}
 output_ph <- psyci(
