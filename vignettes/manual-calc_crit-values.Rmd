@@ -17,11 +17,11 @@ knitr::opts_chunk$set(
 )
 ```
 
-```{r setup}
-library(PsyR)
+```{r setup, message = FALSE, warning = FALSE}
+devtools::load_all()
 ```
 
-For the purposes of this vignette, let's assume that we are analysing data from a 2 x (2) between- x within-subjects design, with *n* = 25 participants per group. Let's also assume a contrast standard error of 2.5, an ⍺ of .05, within degrees of freedom (df) of 1, between df of 2, and a df error of N - J = 98. Each of these will be assigned to a value in the code-block below.
+For the purposes of this vignette, let's assume that we are analysing data from a 2 x (2) between- x within-subjects design, with *n* = 25 participants per group. Let's also assume an ⍺ of .05, within degrees of freedom (df) of 1, between df of 2, and a df error of *N −* *J* = 98, and a contrast standard error of 2.5. Each of these will be assigned to a value in the code-block below.
 
 ```{r, setup vars}
 v_w <- 1
@@ -34,7 +34,7 @@ SE  <- 2.5
 
 #### Individual t
 
-The CC for an individual planned contrast can be calculated from the central t distribution using the the nominal ⍺ and degrees of freedom error in the formula $t_{⍺/2;v_E}$. Consequently, the `cc_ind_t()` function takes an argument for each of v_e and alpha (where alpha is by default set at .05)
+The CC for an individual planned contrast can be calculated from the central t distribution using the the nominal ⍺ and degrees of freedom error in the formula $t_{⍺/2;v_{\small_{E}}}$. Consequently, the `cc_ind_t()` function takes an argument for each of v_e and alpha (where alpha is by default set at .05)
 
 ```{r ind t, message = FALSE, eval = FALSE}
 cc_ind_t(v_e = v_e)
@@ -42,7 +42,7 @@ cc_ind_t(v_e = v_e)
 
 #### Bonferonni corrected t
 
-The CC for a contrast within a planned analysis may be calculated using the Bonferonni corrected t formula $t_{⍺/2k;v_E}$, where $k$ = the number of planned contrasts and $v_E$ = the degrees of freedom error. In the current example, we will assume there are 2 planned contrasts, and assign $k$ as such. Note that if $k < v_B$, this procedure will always produce narrower CCs than a Scheffé approach.
+The CC for a contrast within a planned analysis may be calculated using the Bonferonni corrected t formula $t_{⍺/2k;v_{\small_{E}}}$, where $k$ = the number of planned contrasts and $v_{\small_{E}}$ = the degrees of freedom error. In the current example, we will assume there are 2 planned contrasts, and assign $k$ as such. Note that if $k < v_{\small{B}}$, this procedure will always produce narrower CCs than a Scheffé approach.
 
 ```{r bonf t, message = FALSE, eval = FALSE}
 n_k <- 2
@@ -53,14 +53,15 @@ cc_bonf_t(v_e = v_e, n_k = n_k)
 
 **Between Family**
 
-The `cc_ph_b()` function calculates the critical constant for a between-subjects family using the following equation: $$\sqrt{v_BF_{⍺; v_B, v_E}}$$
+The `cc_ph_b()` function calculates the critical constant for a between-subjects family using the following equation: $$\sqrt{v_{\small_B}F_{⍺; v_{\small_B}, v_{\small_E}}}$$
+
 ```{r, ph_b, message = FALSE, eval = FALSE}
 cc_ph_b(v_b = v_b, v_e = v_e)
 ```
 
 **Within Family**
 
-The `cc_ph_w()` function calculates the critical constant for a within-subjects family using the following equation:  $$\sqrt{\frac{v_Wv_E}{v_E - v_W + 1}F_{⍺; v_W, v_E - v_W + 1}}$$
+The `cc_ph_w()` function calculates the critical constant for a within-subjects family using the following equation: $$\sqrt{\frac{v_{\small{W}}v_{\small{E}}}{v_{\small{E}} - v_{\small{W}} + 1}F_{⍺; v_{\small{W}}, v_{\small{E}} - v_{\small{W}} \small + 1}}$$
 
 ```{r, ph_w, message = FALSE, eval = FALSE}
 cc_ph_w(v_w = v_w, v_e = v_e)
@@ -68,15 +69,15 @@ cc_ph_w(v_w = v_w, v_e = v_e)
 
 **Between x Within, using Roy's GCR**
 
-The `cc_ph_bw()` function calculates the critical constant for a between x within-subjects family using the following equation: $$\sqrt{v_Eθ_{⍺; s, m, n}\over1 -θ_{⍺; s, m, n}}$$
+The `cc_ph_bw()` function calculates the critical constant for a between x within-subjects family using the following equation: $$\sqrt{v_{\small{E}}θ_{⍺; s, m, n}\over1 -θ_{⍺; s, m, n}}$$
 
 Here, $θ_{s, m, n}$ uses Roy's Greatest Characteristic Root (GCR) distribution [@roy1957some]. Specifically:
 
-- $s =$ min$(v_B, v_W)$
+- $s = \text{min}(v_{\small{B}}, v_{\small{W}})$
 
-- $m = \frac{(|v_B - v_W| - 1)}{2}$
+- $m = \frac{(|v_{\small{B}} - v_{\small{W}}| - 1)}{2}$
 
-- $n = \frac{(|v_E - v_W| - 1)}{2}$
+- $n = \frac{(|v_{\small{E}} - v_{\small{W}}| - 1)}{2}$
 
 PsyR can be used to calculate GCR critical values. For a worked demonstration of how to do so, see the *GCR Probability Calculator* vignette.
 
@@ -106,7 +107,7 @@ theta = 0.2
 1 - gcr_cdf(s = s, m = m, n = n, theta = theta)
 ```
 
-PsyR also has functionality for converting the CC obtained via the Studentized Maximum Root (SMR) procedure into a CC from which to compute CIs [@bird2005]. Here, the CC is equal to the square root of the SMR parameter: $$CC = \sqrt{SMR_{⍺*;p,qν_{E}}}$$
+PsyR also has functionality for converting the CC obtained via the Studentized Maximum Root (SMR) procedure into a CC from which to compute CIs [@bird2005]. Here, the CC is equal to the square root of the SMR parameter: $$CC = \sqrt{SMR_{⍺*;p,q, ν_{\small{E}}}}$$
 
 To convert a CC obtained via the SMR method, call `cc_smr()`, where:
 
