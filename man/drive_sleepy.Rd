@@ -3,16 +3,16 @@
 \docType{data}
 \name{drive_sleepy}
 \alias{drive_sleepy}
-\title{Drive sleepy data}
+\title{Drive sleepy data - 2 x 2}
 \format{
 \subsection{\code{drive_sleepy}}{
 
 A data frame with 100 rows and 5 columns:
 \describe{
-\item{group}{group number: 1-4}
-\item{performance}{driving performance score: higher is better}
+\item{group}{group number: 1-4. 1 = high ~ 12; 2 = low ~ 12; 3 = high ~ 0; 4 = low ~ 0}
+\item{performance}{driving performance score: higher indicates poorer performance}
 \item{subID}{subject ID number}
-\item{sleep_deprivation}{sleep deprivation condition: 12 = 12 hours, 0 = none}
+\item{sleep_deprivation}{sleep deprivation condition: 12 = 12 hours, 0 = 0 hours}
 \item{nvh}{noise, vibration, harshness condition: high vs low}
 ...
 }
@@ -25,8 +25,12 @@ A data frame with 100 rows and 5 columns:
 drive_sleepy
 }
 \description{
-A small dataset from a 2 x 2 between subjects design. Data has performance on a driving task as the DV,
-and comes from a 2 (sleep deprivation: 12 hours vs none) x
-2 (noise, vibration, harshness levels: high vs low) design.
+The \code{drive_sleepy} dataframe contains the results of a between-subjects
+experiment examining the impact of sleep deprivation and vehicle noise,
+vibration and harshness (NVH) on driving performance. Sleep deprivation has
+2 levels (twelve or zero hours of sleep deprivation), and NVH has 2 levels
+(high or low NVH). The dependent variable is driving performance, as
+operationalised by a driving errors score where a higher score is indicative
+of poorer performance.
 }
 \keyword{datasets}

@@ -3,16 +3,16 @@
 \docType{data}
 \name{social_anxiety}
 \alias{social_anxiety}
-\title{social_anxiety - investigation of treatments for social anxiety}
+\title{social_anxiety data - 3 x (4)}
 \format{
 \subsection{\code{social_anxiety}}{
 
 A longform data frame with 360 rows and 4 columns:
 \describe{
-\item{Group}{Treatment Type: 1=New, 2=Standard, 3=MinContact}
+\item{Group}{Treatment Type: 1 = New, 2 = Standard, 3 = MinContact}
 \item{Subject}{Subject Number: 1-90}
-\item{Session}{Session: Pre, Post, 1st Follow up (FU1), 2nd Follow Up (FU2)}
-\item{Score}{Score on Social Anxiety Measure}
+\item{Session}{Session: Pre, Post, 3 month follow-up (FU1), 6 month follow-up (FU2)}
+\item{Score}{Score on Social Anxiety Measure, lower = less social anxiety}
 ...
 }
 }
@@ -24,9 +24,13 @@ A longform data frame with 360 rows and 4 columns:
 social_anxiety
 }
 \description{
-Dataset of social anxiety scores from individuals allocated to one of three treatment
-groups, taken at pre, post, and 2 follow ups. Data is discussed in Bird (2004)
-Chapter 7: Mixed Designs
-https://methods.sagepub.com/book/mono/analysis-of-variance-via-confidence-intervals/toc
+The \code{social_anxiety} dataframe contains the results of a 3 x (4) between- x
+within-subjects experiment which assessed a new treatment for social anxiety.
+Here, N = 90 participants were randomly allocated to one of three levels of
+the treatment type factor: a minimum contact control condition, a standard
+treatment, or a new treatment. All participants were then measured on four
+occasions: immediately before treatment, immediately after treatment, at a 3
+month follow-up, and at a 6 month follow-up. The dependent variable is social
+anxiety rating, where a lower score is indicative of lower social anxiety.
 }
 \keyword{datasets}

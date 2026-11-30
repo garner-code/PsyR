@@ -3,7 +3,7 @@
 \docType{data}
 \name{spacing}
 \alias{spacing}
-\title{Plant spacing data}
+\title{Plant spacing data - 4 x 3}
 \format{
 \subsection{\code{spacing}}{
 

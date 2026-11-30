@@ -3,16 +3,16 @@
 \docType{data}
 \name{kevin_within}
 \alias{kevin_within}
-\title{kevin_within - small set of scores from pre to post and to follow up}
+\title{kevin_within data - single-factor within-subjects}
 \format{
 \subsection{\code{kevin_within}}{
 
 A data frame with 5 rows and 4 columns:
 \describe{
 \item{Subject}{Subject Number: 1-5}
-\item{Pre}{Score at Pre}
-\item{Post}{Score at Post}
-\item{FU}{Score at follow up (FU)}
+\item{Pre}{Wellbeing score at Pre}
+\item{Post}{Wellbeing score at Post}
+\item{FU}{Wellbeing score at 6 month follow-up (FU)}
 ...
 }
 }
@@ -24,8 +24,9 @@ A data frame with 5 rows and 4 columns:
 kevin_within
 }
 \description{
-Data showing scores from 5 participants. Scores taken at Pre, Post and
-Follow Up (FU). Dataset appears on page 123 of Bird (2004)
-https://methods.sagepub.com/book/mono/analysis-of-variance-via-confidence-intervals/toc
+The \code{kevin_within} dataframe contains data from a single-factor within-subjects experiment
+which assessed the impact of a new treatment on patient wellbeing.
+N = 5 participants were recruited, and their wellbeing was measured on
+3 occasions: pre-treatment, post-treatment, and at a 6 month follow-up.
 }
 \keyword{datasets}
