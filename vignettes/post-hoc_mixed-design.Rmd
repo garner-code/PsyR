@@ -2,7 +2,7 @@
 title: "Post-Hoc Mixed Between- x Within-Subjects Design"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{post-hoc_mixed-design}
+  %\VignetteIndexEntry{Post-Hoc Mixed Between- x Within-Subjects Design}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

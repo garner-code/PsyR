@@ -2,7 +2,7 @@
 title: "GCR Probability Calculator"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{GCR-probability-calculator}
+  %\VignetteIndexEntry{GCR Probability Calculator}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

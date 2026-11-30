@@ -2,7 +2,7 @@
 title: "Planned Contrasts Analysis for Between- x Within-Subjects Designs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-contrasts_between-within}
+  %\VignetteIndexEntry{Planned Contrasts Analysis for Between- x Within-Subjects Designs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

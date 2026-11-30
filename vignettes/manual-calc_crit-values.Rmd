@@ -2,7 +2,7 @@
 title: "Manually Calculating Critical Constants"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{manual-calc_crit-values}
+  %\VignetteIndexEntry{Manually Calculating Critical Constants}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

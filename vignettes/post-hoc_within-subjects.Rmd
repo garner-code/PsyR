@@ -1,8 +1,8 @@
 ---
-title: "Post-Hoc Within-Subjects ANOVA via SCIs"
+title: "Post-Hoc Within-Subjects ANOVA with SCIs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{post-hoc_within-subjects}
+  %\VignetteIndexEntry{Post-Hoc Within-Subjects ANOVA with SCIs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

@@ -2,7 +2,7 @@
 title: "Planned Factorial Analysis of Mixed Designs with Simple Effects"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-factorial_mixed-designs_simple-effects}
+  %\VignetteIndexEntry{Planned Factorial Analysis of Mixed Designs with Simple Effects}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

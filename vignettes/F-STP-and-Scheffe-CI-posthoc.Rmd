@@ -2,7 +2,7 @@
 title: "F-STP and Scheffé SCIs Posthoc"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{F-STP-and-Scheffe-CI-posthoc}
+  %\VignetteIndexEntry{F-STP and Scheffé SCIs Posthoc}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, loadpackages, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -168,11 +168,11 @@ contrasts_w_cis <- psyci(
 )
 ```
 
-```{r, kable_output, echo = FALSE}
+```{r, flex_output, echo = FALSE}
 contrasts_w_cis |> 
   unclass() |> 
   bind_rows() |> 
-  select(contrast, estimate:F_value, p_adj, F_crit, sig, lower, upper) |>
+  select(contrast, estimate, SE, df1, df2, F_value, F_crit, p_adj, sig, lower, upper) |>
   flextable::flextable() |> 
   flextable::width(j = 1, width = 5, unit = "cm")
 ```

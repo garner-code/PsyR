@@ -2,7 +2,7 @@
 title: "J x K Design Allowing Simple Effects Inferences"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{J-K-Design_inference-on-simple-effects}
+  %\VignetteIndexEntry{J x K Design Allowing Simple Effects Inferences}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---

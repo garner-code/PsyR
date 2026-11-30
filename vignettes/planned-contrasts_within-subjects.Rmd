@@ -2,7 +2,7 @@
 title: "Planned Contrasts Analysis for Single Factor Within-Subjects Designs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-contrasts_within-subjects}
+  %\VignetteIndexEntry{Planned Contrasts Analysis for Single Factor Within-Subjects Designs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib

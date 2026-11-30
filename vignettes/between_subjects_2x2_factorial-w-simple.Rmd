@@ -2,7 +2,7 @@
 title: "Between Subjects 2 x 2 Factorial Design with Simple Effects Contrasts"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{between_subjects_2x2_factorial-w-simple}
+  %\VignetteIndexEntry{Between Subjects 2 x 2 Factorial Design with Simple Effects Contrasts}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
