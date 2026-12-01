@@ -68,7 +68,15 @@ An average workflow will go as follows:
 
 - Use `psyci()` to generate simultaneous confidence intervals.
 
-## Example
+## Citation
+
+PsyR takes a lot of time and effort to create and maintain. If you use PsyR to analyse your data, please cite it as follows:
+
+``` {r, citation}
+citation("PsyR")
+```
+
+## Examples
 
 Within-subject (`"w"`) and between-by-within (`"bw"`) families require
 multivariate emmeans contrast tables. `psyci()` checks the supplied objects
