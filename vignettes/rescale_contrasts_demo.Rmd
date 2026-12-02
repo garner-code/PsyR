@@ -8,11 +8,13 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference or integer scaling. A contrast compares of two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of each of the contrasts is the same. Scaling a contrast correctly is important so as to produce Simultaneous Confidence Intervals (SCIs) of accurate magnitude. 
+A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of each of the contrasts is the same. Scaling a contrast correctly is important so as to produce Simultaneous Confidence Intervals (SCIs) of accurate magnitude.
 
 - A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1.
 
 - A contrast in **integer scaling** is one in which the smallest absolute value of a coefficient is 1.
+
+- A contrast in **three-factor product interaction scaling**
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -20,7 +22,8 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 ```
-``` {r, flextable_settings, echo = FALSE}
+
+```{r, flextable_settings, echo = FALSE}
 flextable::set_flextable_defaults(
   theme_fun = "theme_apa",
   table_align = "center",
@@ -41,7 +44,7 @@ library(tidyverse)
 
 ## The Data
 
-To demonstrate the importancce of appropriate contrast scaling, we need some data to play around with. Here we will use the `distraction` dataframe, which contains the results of a (3 x 3) within-subjects factorial design. *N* = 10 participants were asked to respond within a period of time to the presentation of a target stimulus viewed under three levels of auditory distraction (low, medium, high) and three levels of visual distraction (none, dissimilar, similar). The dependent variable is the number of trials upon which participants responded within the required time period to the target stimulus, with a higher score indicating better performance.
+To demonstrate the importance of appropriate contrast scaling, we need some data to play around with. Here we will use the `distraction` dataframe, which contains the results of a (3 x 3) within-subjects factorial design. *N* = 10 participants were asked to respond within a period of time to the presentation of a target stimulus viewed under three levels of auditory distraction (low, medium, high) and three levels of visual distraction (none, dissimilar, similar). The dependent variable is the number of trials upon which participants responded within the required time period to the target stimulus, with a higher score indicating better performance.
 
 Let's quickly tidy up the data, such that the auditory distraction factor is ordered Low, Medium, High, and that the visual distraction factor is ordered None, Dissimilar, Similar.
 
@@ -89,7 +92,7 @@ emms_int <- emmeans(
 
 ## The Contrasts
 
-To demonstrate the importance of appropriate scaling, we will create differently scaled contrasts which compare the same two means. Here, the following contrasts of interest will be defined.
+To demonstrate the importance of appropriate scaling, we will create contrasts which compare the same two means but are differently scaled. Here, the following contrasts of interest will be defined.
 
 **Auditory Distraction Main Effects Contrasts**
 
@@ -147,9 +150,9 @@ vis_silly <- list(
 
 ## When Scaling Goes Wrong
 
-To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its relevant sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling. 
+To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its relevant sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling.
 
-``` {r, meandif_est}
+```{r, meandif_est}
 est_LowMed_High_md <- sum(c(0.5, 0.5, -1) * c(13, 12, 8))
 est_LowMed_High_md
 
@@ -157,7 +160,7 @@ est_Low_Med_md <- sum(c(1, -1, 0) * c(13, 12, 8))
 est_Low_Med_md
 ```
 
-``` {r, int_est}
+```{r, int_est}
 est_LowMed_High_int <- sum(c(1, 1, -2) * c(13, 12, 8))
 est_LowMed_High_int
 
@@ -165,7 +168,7 @@ est_Low_Med_int <- sum(c(1, -1, 0) * c(13, 12, 8))
 est_Low_Med_int
 ```
 
-``` {r, silly_est}
+```{r, silly_est}
 est_LowMed_High_silly <- sum(c(3, 3, -6) * c(13, 12, 8))
 est_LowMed_High_silly
 
@@ -175,13 +178,14 @@ est_Low_Med_silly
 
 This is how the "estimate" is calculated in `emmeans::contrast()`.
 
-``` {r, meandif_fx}
+```{r, meandif_fx}
 aud_md_fx <- contrast(
   object = emms_aud,
   method = aud_md
 )
 ```
-``` {r, md_fx_hidden, echo = FALSE}
+
+```{r, md_fx_hidden, echo = FALSE}
 aud_md_fx |> 
   as.data.frame() |> 
   select(contrast:SE) |> 
@@ -189,13 +193,14 @@ aud_md_fx |>
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
 
-``` {r, integer_fx}
+```{r, integer_fx}
 aud_integer_fx <- contrast(
   object = emms_aud,
   method = aud_integer
 )
 ```
-``` {r, integer_fx_hidden, echo = FALSE}
+
+```{r, integer_fx_hidden, echo = FALSE}
 aud_integer_fx |> 
   as.data.frame() |> 
   select(contrast:SE) |> 
@@ -203,13 +208,14 @@ aud_integer_fx |>
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
 
-``` {r, silly_fx}
+```{r, silly_fx}
 aud_silly_fx <- contrast(
   object = emms_aud,
   method = aud_silly
 )
 ```
-``` {r, silly_fx_hidden, echo = FALSE}
+
+```{r, silly_fx_hidden, echo = FALSE}
 aud_silly_fx |> 
   as.data.frame() |> 
   select(contrast:SE) |> 
@@ -217,17 +223,18 @@ aud_silly_fx |>
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
 
-To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE$$ As such, $\widehat{\psi}$ and SE, both of which vary with scaling, directly impact the magnitude of an SCI.
+To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE(\widehat{\psi})$$ As such, $\widehat{\psi}$ and SE($\widehat{\psi}$), both of which vary with scaling, directly impact the magnitude of an SCI.
 
 Further, this issue is compounded when constructing product interaction contrasts. For example, compare the following:
 
-``` {r, md_int}
+```{r, md_int}
 md_int <- contrast(
   object = emms_int,
   interaction = list(aud_md, vis_md)
 )
 ```
-``` {r, md_int_hidden, echo = FALSE}
+
+```{r, md_int_hidden, echo = FALSE}
 md_int |> 
   as.data.frame() |> 
   rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
@@ -236,13 +243,14 @@ md_int |>
   flextable::width(j = 1:2, width = 4, unit = "cm")
 ```
 
-``` {r, integer_int}
+```{r, integer_int}
 integer_int <- contrast(
   object = emms_int,
   interaction = list(aud_integer, vis_integer)
 )
 ```
-``` {r, integer_int_hidden, echo = FALSE}
+
+```{r, integer_int_hidden, echo = FALSE}
 integer_int |> 
   as.data.frame() |> 
   rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
@@ -251,13 +259,14 @@ integer_int |>
   flextable::width(j = 1:2, width = 4, unit = "cm")
 ```
 
-``` {r, silly_int}
+```{r, silly_int}
 silly_int <- contrast(
   object = emms_int,
   interaction = list(aud_silly, vis_silly)
 )
 ```
-``` {r, silly_int_hidden, echo = FALSE}
+
+```{r, silly_int_hidden, echo = FALSE}
 silly_int |> 
   as.data.frame() |> 
   rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
@@ -268,9 +277,9 @@ silly_int |>
 
 ## Using `PsyR::rescale_contrasts()`
 
-To easily rescale contrasts (so as to avoid creating SCIs of improper magnitude), PsyR provides the `rescale_contrasts()` function. This takes in a `base::list()` of contrasts, a string to indicate the desired scaling mode, and an integer (where 0 indicates mean difference scaling, 1 indicates interaction scaling, and 2 which indicates a three-factor product interaction). Let's use it to rescale our nonsense contrasts.
+To easily rescale contrasts (so as to avoid creating SCIs of improper magnitude), PsyR provides the `rescale_contrasts()` function. This takes in a `base::list()` of contrasts, a string to indicate the desired scaling mode, and an integer (where 0 indicates mean difference scaling, 1 indicates interaction scaling, and 2 indicates a three-factor product interaction). Let's use it to rescale our nonsense contrasts.
 
-``` {r, rescale_silly}
+```{r, rescale_silly}
 aud_scaled <- rescale_contrasts(
   contrasts = aud_silly, 
   mode = "mean_difference", 
@@ -286,11 +295,17 @@ vis_scaled <- rescale_contrasts(
 vis_scaled
 ```
 
+For more information, use the help function:
+
+``` {r, gethelp, eval = FALSE}
+?rescale_contrasts()
+```
+
 ## Comparing SCIs With and Without Appropriate Scaling
 
-Let's demonstrate how the magnitude of SCIs differ depending upon the scaling of a contrast.
+The following output demonstrates how the magnitude of SCIs differ depending upon the scaling of a contrast.
 
-``` {r, hidden_visfx, echo = FALSE}
+```{r, hidden_visfx, echo = FALSE}
 vis_md_fx <- contrast(
   object = emms_vis,
   method = vis_md
@@ -307,15 +322,15 @@ vis_silly_fx <- contrast(
 )
 ```
 
-
-``` {r, md_scis}
+```{r, md_scis}
 md_scis <- psyci(
   model = aov_out, 
   contrast_tables = c(aud_md_fx, vis_md_fx, md_int),
   method = "bf"
 )
 ```
-``` {r, md_scis_hidden, echo = FALSE}
+
+```{r, md_scis_hidden, echo = FALSE}
 display_md_scis <- md_scis %>%
   unclass() %>%
   bind_rows() %>%
@@ -335,14 +350,15 @@ flextable::flextable(display_md_scis) |>
   flextable::width(j = 1:2, width = 5, unit = "cm")
 ```
 
-``` {r, integer_scis}
+```{r, integer_scis}
 integer_scis <- psyci(
   model = aov_out, 
   contrast_tables = c(aud_integer_fx, vis_integer_fx, integer_int),
   method = "bf"
 )
 ```
-``` {r, integer_scis_hidden, echo = FALSE}
+
+```{r, integer_scis_hidden, echo = FALSE}
 display_integer_scis <- integer_scis %>%
   unclass() %>%
   bind_rows() %>%
@@ -362,14 +378,15 @@ flextable::flextable(display_integer_scis) |>
   flextable::width(j = 1:2, width = 5, unit = "cm")
 ```
 
-``` {r, silly_scis}
+```{r, silly_scis}
 silly_scis <- psyci(
   model = aov_out, 
   contrast_tables = c(aud_silly_fx, vis_silly_fx, silly_int),
   method = "bf"
 )
 ```
-``` {r, silly_scis_hidden, echo = FALSE}
+
+```{r, silly_scis_hidden, echo = FALSE}
 display_silly_scis <- silly_scis %>%
   unclass() %>%
   bind_rows() %>%
@@ -391,9 +408,9 @@ flextable::flextable(display_silly_scis) |>
 
 ## Rescaling for a (3 x 3) x 2 design
 
-Finally, in a 3 factor design it can be necessary to scale contrasts for a three-factor product interaction. Suppose that in the current example, a follow-up study was conducted where in addition to assessing the impact of auditory and visual distractors, participants were randomly assigned to one of two levels of a between-subjects drug intervention. Here, half of participants were given Drug X, and the other half were given a placebo control. The estimated marginal means for this study looks as follows.
+Finally, in a three factor design it can be necessary to scale product-interaction contrasts in a manner other than mean-difference or integer scaling. Suppose that in the current example, a follow-up study was conducted where in addition to assessing the impact of auditory and visual distractors, participants were randomly assigned to one of two levels of a between-subjects drug intervention. Here, one group were given Drug X, and the other group were given a placebo control. The estimated marginal means for this study look as follows.
 
-``` {r, fake_data, echo = FALSE, warning = FALSE, message = FALSE}
+```{r, fake_data, echo = FALSE, warning = FALSE, message = FALSE}
 df <- distraction |> 
   mutate(
     Subject = as.integer(Subject),
@@ -419,7 +436,7 @@ drug_emms |>
 
 Suppose the following main effects contrasts were defined.
 
-``` {r, drug_contrasts}
+```{r, drug_contrasts}
 aud_md <- list(
   "LowMed - High" = c(0.5, 0.5, -1)
 )
@@ -435,31 +452,31 @@ drug_md <- list(
 
 Such that the resulting product interaction contrast was as follows:
 
-``` {r, drug_int}
+```{r, drug_int}
 drug_int <- list(
   "drug_int" = c(0.5, 0.5, -1, -0.25, -0.25, 0.5, -1, 0.5, 0.5, 
                  -0.5, -0.5, 1, 0.25, 0.25, -0.5, 1, -0.5, -0.5)
 )
 ```
 
-However, a product interaction contrast in a 3 factor design requires different scaling. Let's rescale this contrast using `rescale_contrasts()`.
-
+However, a product interaction contrast in a three factor design requires different scaling so as to produce accurate SCIs. Let's rescale this contrast using `rescale_contrasts()`.
 
 ```{r, rescale_drug_int}
 drug_scaled <- rescale_contrasts(
   contrasts = drug_int,
   mode = "interaction",
-  interaction_order = 2
+  interaction_order = 2 #2 indicates we want to scale for a three-factor interaction
 )
 drug_scaled
 ```
-``` {r, hidden_drug, echo = FALSE}
+
+```{r, hidden_drug, echo = FALSE}
 names(drug_scaled)[names(drug_scaled) == "drug_int"] <- "drug_scaled"
 ```
 
-Again, and as a result of how $\widehat{\psi}$ and SE are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
+Again, and as a result of how $\widehat{\psi}$ and SE($\widehat{\psi}$) are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
 
-``` {r, compare_scis, warning = FALSE}
+```{r, compare_scis, warning = FALSE}
 drug_int_fx <- contrast(
   object = drug_emms,
   method = drug_int
@@ -476,7 +493,8 @@ drug_scis <- psyci(
   method = "bf"
 )
 ```
-``` {r, compare_scis_hidden, echo = FALSE}
+
+```{r, compare_scis_hidden, echo = FALSE}
 drug_scis |> 
   unclass() |> 
   bind_rows() |> 
@@ -484,10 +502,10 @@ drug_scis |>
   flextable::flextable()
 ```
 
----------------------------------------------------------
+------------------------------------------------------------------------
 
 ```{r, echo = FALSE, fig.align = 'center', out.width = '50%'}
 knitr::include_graphics("../man/figures/logo.png")
 ```
 
----------------------------------------------------------
+------------------------------------------------------------------------
