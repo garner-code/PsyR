@@ -18,9 +18,12 @@ Authors@R: c(
     person("Kevin", "Bird", role = "aut",
            comment = c(ORCID = "0000-0002-9018-6640"))
   )
-Description: Computes confidence intervals for planned and post-hoc contrasts
-    from ANOVA models, including Bonferroni, post-hoc, and
-    Studentized Maximum Root procedures.
+Description: PsyR utilises procedures described by Bird (2002) to compute
+  simultaneous confidence intervals for planned and post-hoc contrasts
+  from ANOVA models. Simultaneous confidence intervals give a researcher
+  greater insight into the magnitude of an effect captured by a contrast.
+  This can allow for more nuanced interpretation of results with respect
+  to directionality and effect size.
 License: MIT + file LICENSE
 Depends: 
     R (>= 3.5)

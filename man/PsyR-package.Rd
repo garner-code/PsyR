@@ -8,7 +8,7 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-Computes confidence intervals for planned and post-hoc contrasts from ANOVA models, including Bonferroni, post-hoc, and Studentized Maximum Root procedures.
+PsyR utilises procedures described by Bird (2002) to compute simultaneous confidence intervals for planned and post-hoc contrasts from ANOVA models. Simultaneous confidence intervals give a researcher greater insight into the magnitude of an effect captured by a contrast. This can allow for more nuanced interpretation of results with respect to directionality and effect size.
 }
 \author{
 \strong{Maintainer}: Kelly Garner \email{kelly.grace.garner@unsw.edu.au} (\href{https://orcid.org/0000-0002-0690-6941}{ORCID})
@@ -20,8 +20,8 @@ Authors:
   \item Melanie Gleitzman
   \item Christopher Nolan (\href{https://orcid.org/0000-0002-0621-2907}{ORCID})
   \item Marios Panayi (\href{https://orcid.org/0000-0003-2635-5638}{ORCID})
-  \item Thomas Maullin-Sapey (\href{https://orcid.org/0000-0002-1890-330X}{ORCID})
   \item Jonathan Rittmo (\href{https://orcid.org/0000-0001-5075-0166}{ORCID})
+  \item Thomas Maullin-Sapey (\href{https://orcid.org/0000-0002-1890-330X}{ORCID})
   \item Kevin Bird (\href{https://orcid.org/0000-0002-9018-6640}{ORCID})
 }
 
