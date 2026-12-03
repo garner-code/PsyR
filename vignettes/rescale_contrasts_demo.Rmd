@@ -8,13 +8,13 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of each of the contrasts is the same. Scaling a contrast correctly is important so as to produce Simultaneous Confidence Intervals (SCIs) of accurate magnitude.
+A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct Simultaneous Confidence Intervals (SCIs).
 
-- A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1.
+- A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1. This is used when comparing between two subsets of averaged means.
 
-- A contrast in **integer scaling** is one in which the smallest absolute value of a coefficient is 1.
+- A contrast in **integer scaling** (sometimes referred to as interaction scaling) is one in which the smallest absolute value of a coefficient is 1. Integer scaling is appropriate when assessing two factor interactions.
 
-- A contrast in **three-factor product interaction scaling**
+- A contrast in **three-factor product interaction scaling** is one in which...
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -152,6 +152,8 @@ vis_silly <- list(
 
 To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its relevant sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling.
 
+**Mean Difference Scaling**
+
 ```{r, meandif_est}
 est_LowMed_High_md <- sum(c(0.5, 0.5, -1) * c(13, 12, 8))
 est_LowMed_High_md
@@ -160,6 +162,8 @@ est_Low_Med_md <- sum(c(1, -1, 0) * c(13, 12, 8))
 est_Low_Med_md
 ```
 
+**Integer Scaling**
+
 ```{r, int_est}
 est_LowMed_High_int <- sum(c(1, 1, -2) * c(13, 12, 8))
 est_LowMed_High_int
@@ -167,6 +171,8 @@ est_LowMed_High_int
 est_Low_Med_int <- sum(c(1, -1, 0) * c(13, 12, 8))
 est_Low_Med_int
 ```
+
+**Nonsense Scaling**
 
 ```{r, silly_est}
 est_LowMed_High_silly <- sum(c(3, 3, -6) * c(13, 12, 8))
@@ -177,6 +183,8 @@ est_Low_Med_silly
 ```
 
 This is how the "estimate" is calculated in `emmeans::contrast()`.
+
+**Mean Difference Scaling**
 
 ```{r, meandif_fx}
 aud_md_fx <- contrast(
@@ -193,6 +201,8 @@ aud_md_fx |>
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
 
+**Integer Scaling**
+
 ```{r, integer_fx}
 aud_integer_fx <- contrast(
   object = emms_aud,
@@ -207,6 +217,8 @@ aud_integer_fx |>
   flextable::flextable() |> 
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
+
+**Nonsense Scaling**
 
 ```{r, silly_fx}
 aud_silly_fx <- contrast(
@@ -225,59 +237,9 @@ aud_silly_fx |>
 
 To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE(\widehat{\psi})$$ As such, $\widehat{\psi}$ and SE($\widehat{\psi}$), both of which vary with scaling, directly impact the magnitude of an SCI.
 
-Further, this issue is compounded when constructing product interaction contrasts. For example, compare the following:
-
-```{r, md_int}
-md_int <- contrast(
-  object = emms_int,
-  interaction = list(aud_md, vis_md)
-)
-```
-
-```{r, md_int_hidden, echo = FALSE}
-md_int |> 
-  as.data.frame() |> 
-  rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
-  select(Auditory:SE) |> 
-  flextable::flextable() |> 
-  flextable::width(j = 1:2, width = 4, unit = "cm")
-```
-
-```{r, integer_int}
-integer_int <- contrast(
-  object = emms_int,
-  interaction = list(aud_integer, vis_integer)
-)
-```
-
-```{r, integer_int_hidden, echo = FALSE}
-integer_int |> 
-  as.data.frame() |> 
-  rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
-  select(Auditory:SE) |> 
-  flextable::flextable() |> 
-  flextable::width(j = 1:2, width = 4, unit = "cm")
-```
-
-```{r, silly_int}
-silly_int <- contrast(
-  object = emms_int,
-  interaction = list(aud_silly, vis_silly)
-)
-```
-
-```{r, silly_int_hidden, echo = FALSE}
-silly_int |> 
-  as.data.frame() |> 
-  rename(Auditory = Auditory_custom, Visual = Visual_custom) |> 
-  select(Auditory:SE) |> 
-  flextable::flextable() |> 
-  flextable::width(j = 1:2, width = 4, unit = "cm")
-```
-
 ## Using `PsyR::rescale_contrasts()`
 
-To easily rescale contrasts (so as to avoid creating SCIs of improper magnitude), PsyR provides the `rescale_contrasts()` function. This takes in a `base::list()` of contrasts, a string to indicate the desired scaling mode, and an integer (where 0 indicates mean difference scaling, 1 indicates interaction scaling, and 2 indicates a three-factor product interaction). Let's use it to rescale our nonsense contrasts.
+To easily rescale contrasts (so as to avoid creating sample estimates, SEs, and SCIs of improper magnitude), PsyR provides the `rescale_contrasts()` function. This takes in a `base::list()` of contrasts, a string to indicate the desired scaling mode, and an integer (where 0 indicates mean difference scaling, 1 indicates interaction scaling, and 2 indicates a three-factor product interaction). Let's use it to rescale our nonsense contrasts.
 
 ```{r, rescale_silly}
 aud_scaled <- rescale_contrasts(
@@ -297,13 +259,30 @@ vis_scaled
 
 For more information, use the help function:
 
-``` {r, gethelp, eval = FALSE}
+``` {r, get_help, eval = FALSE}
 ?rescale_contrasts()
 ```
 
 ## Comparing SCIs With and Without Appropriate Scaling
 
 The following output demonstrates how the magnitude of SCIs differ depending upon the scaling of a contrast.
+
+``` {r, hidden_interaction_fx, echo = FALSE}
+md_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_md, vis_md)
+)
+
+integer_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_integer, vis_integer)
+)
+
+silly_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_silly, vis_silly)
+)
+```
 
 ```{r, hidden_visfx, echo = FALSE}
 vis_md_fx <- contrast(
@@ -339,12 +318,11 @@ display_md_scis <- md_scis %>%
     Visual = coalesce(Visual_custom, contrast)
   ) %>%
   select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
   relocate(Auditory, Visual)
 
 display_md_scis[1, 2] <- NA
-display_md_scis[2, 2] <- NA
-display_md_scis[3, 1] <- NA
-display_md_scis[4, 1] <- NA
+display_md_scis[2, 1] <- NA
 
 flextable::flextable(display_md_scis) |> 
   flextable::width(j = 1:2, width = 5, unit = "cm")
@@ -367,12 +345,11 @@ display_integer_scis <- integer_scis %>%
     Visual = coalesce(Visual_custom, contrast)
   ) %>%
   select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
   relocate(Auditory, Visual)
 
 display_integer_scis[1, 2] <- NA
-display_integer_scis[2, 2] <- NA
-display_integer_scis[3, 1] <- NA
-display_integer_scis[4, 1] <- NA
+display_integer_scis[2, 1] <- NA
 
 flextable::flextable(display_integer_scis) |> 
   flextable::width(j = 1:2, width = 5, unit = "cm")
@@ -395,12 +372,11 @@ display_silly_scis <- silly_scis %>%
     Visual = coalesce(Visual_custom, contrast)
   ) %>%
   select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
   relocate(Auditory, Visual)
 
 display_silly_scis[1, 2] <- NA
-display_silly_scis[2, 2] <- NA
-display_silly_scis[3, 1] <- NA
-display_silly_scis[4, 1] <- NA
+display_silly_scis[2, 1] <- NA
 
 flextable::flextable(display_silly_scis) |> 
   flextable::width(j = 1:2, width = 5, unit = "cm")
