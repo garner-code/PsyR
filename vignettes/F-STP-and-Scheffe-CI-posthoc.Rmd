@@ -171,6 +171,9 @@ contrasts_w_cis <- psyci(
   legacy_summary = TRUE
 )
 ```
+
+**Summary Table**
+
 ``` {r, manual_summary_table, echo = FALSE}
 sum_tab <- tibble(
   Label = c("Fatigue - Alert", "Extreme - Mod, Mild", "Low - High", "Alert - Mild", ""),
@@ -187,6 +190,9 @@ flextable::flextable(sum_tab) |>
   flextable::width(j = 1, width = 5, unit = "cm")
   
 ```
+
+**PsyR SCI Output**
+
 ```{r, flex_output, echo = FALSE}
 contrasts_w_cis |> 
   unclass() |> 

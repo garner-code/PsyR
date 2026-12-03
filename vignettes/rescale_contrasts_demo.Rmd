@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct appropriate Simultaneous Confidence Intervals (SCIs).
+A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of coefficients within each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct appropriate Simultaneous Confidence Intervals (SCIs).
 
 - A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1. This is used when comparing between two subsets of averaged means.
 
@@ -163,7 +163,7 @@ vis_silly <- list(
 
 ## When Scaling Goes Wrong
 
-To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its relevant sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling. Under the hood, this is how `emmeans::contrast()` calculates each contrast's "estimate".
+To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its respective sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling. Under the hood, this is how `emmeans::contrast()` calculates each contrast's "estimate".
 
 **Mean Difference Scaling**
 
@@ -231,7 +231,7 @@ aud_silly_fx |>
   flextable::width(j = 1, width = 5, unit = "cm")
 ```
 
-To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE(\widehat{\psi})$$ As such, $\widehat{\psi}$ and $\text{SE}\widehat{\psi}$), both of which vary with scaling, directly impact the magnitude of an SCI.
+To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE(\widehat{\psi})$$ As such, $\widehat{\psi}$ and $\text{SE}(\widehat{\psi})$, both of which vary with scaling, directly impact the magnitude of an SCI.
 
 ## Using `PsyR::rescale_contrasts()`
 
@@ -457,7 +457,7 @@ names(drug_scaled)[names(drug_scaled) == "drug_int"] <- "drug_scaled"
 drug_scaled
 ```
 
-Again, and as a result of how $\widehat{\psi}$ and SE($\widehat{\psi}$) are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
+Again, and as a result of how $\widehat{\psi}$ and $\text{SE}(\widehat{\psi})$ are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
 
 ```{r, compare_scis, warning = FALSE}
 drug_int_fx <- contrast(
