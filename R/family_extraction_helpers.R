@@ -215,10 +215,13 @@
     contrast_labels <- if ("contrast" %in% names(summary_table)) {
         as.character(summary_table$contrast)
     } else {
-        custom_columns <- grep("_custom$", names(summary_table), value = TRUE)
-        if (length(custom_columns) > 0L) {
+        components <- intersect(misc$pri.vars, names(summary_table))
+        if (!length(components)) {
+            components <- grep("_custom$", names(summary_table), value = TRUE)
+        }
+        if (length(components) > 0L) {
             apply(
-                summary_table[, custom_columns, drop = FALSE],
+                summary_table[, components, drop = FALSE],
                 1L,
                 function(values) paste(values, collapse = " x ")
             )

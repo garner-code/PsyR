@@ -30,15 +30,13 @@
 #' basis is checked by [check_emmeans_model()], even when `family_check` is
 #' `"warn"` or `"none"`. Changing the global afex option does not update
 #' existing tables; recreate the marginal means and contrasts instead.
-#' Standard equally spaced polynomial contrasts over three or more levels,
-#' including interactions containing a polynomial component, are flagged by
-#' `is_polynomial`. Their estimates and tests are retained, but confidence limits
-#' are missing and printed blank in both raw and standardized tables. Detection
-#' uses coefficients, so equivalent custom contrasts also match; unequal spacing
-#' is not inferred. Rows remain in correction counts and orthogonality checks.
-#' This suppression is new PsyR behavior, not a rule from the original Psy.
-#' Algina-Keselman standardized estimates and SEs are unavailable for polynomial
-#' rows outside its pairwise scaling scope; their raw effects remain available.
+#' Every estimable contrast, including a polynomial trend, receives raw
+#' confidence limits. The Bird method scales these limits by the pooled sample
+#' SD. The Algina-Keselman method computes standardized estimates, SEs and
+#' limits for comparisons involving two repeated-measure cells. Other rows
+#' retain their raw intervals and count towards the same correction family.
+#' A polynomial method description retained by emmeans adds a table-level
+#' note about the level spacing or scores when the result is printed.
 #' @param method a single string - method for confidence interval computation -
 #' `"individual"` (alias `"ind"`), `"bonferroni"` (alias `"bf"`),
 #' `"post-hoc"` (alias `"ph"`), or `"smr"` - see further details below
@@ -100,8 +98,9 @@
 #'   only for pairwise within-subject contrasts with `method = "ind"` or
 #'   `method = "bf"`. The default is `"bird"`.
 #' @param verbose One non-missing logical value. Defaults to `FALSE`, printing
-#'   only alpha, applicable SMR or Roy GCR parameters, and Bonferroni family
-#'   size notes. Set to `TRUE` to also print averaging, F-statistic, family,
+#'   alpha, applicable SMR or Roy GCR parameters, Bonferroni family size,
+#'   polynomial-method and pairwise eligibility notes. Set to `TRUE` to
+#'   also print averaging, F-statistic, family,
 #'   factor, row-removal, orthogonality, dimension, and scaling details.
 #' @param legacy_summary A non-missing logical value. When `TRUE`, calculate and
 #'   print a Psy-style analysis-of-variance summary table containing the SS,
@@ -578,10 +577,7 @@ psyci <- function(model, contrast_tables, method,
 
   # now get SE from each contrast table in contrast_tables, compute CIs using appropriate
   # cc, and save results to a concatenated summary table
-  contrasts_w_cis <- Map(
-    .get_cis, contrast_tables, critical_constant,
-    lapply(contrast_preparation$extractions, `[[`, "is_polynomial")
-  )
+  contrasts_w_cis <- Map(get_cis, contrast_tables, critical_constant)
 
   # Add the ordinary observed Psy F statistic, its ordinary F(1, df_error)
   # probability, and the probability from the selected simultaneous-inference

@@ -35,7 +35,11 @@ values print to three decimal places, with integer degrees of freedom and
 blank unavailable values. Only the PsyR adjusted p-value is displayed, as
 \code{p_adj}; degrees of freedom are \code{df1} and \code{df2}, and the procedure is
 \code{method}. Stored values
-retain full precision and use the same column names. Polynomial indicators
-are hidden, interaction labels are combined, and family codes print as
+retain full precision and use the same column names. A polynomial method
+description from emmeans prints once per table beneath the raw section.
+Combined tables and interactions may retain a description from one input
+or component. The scaled section identifies estimable contrasts outside
+the pairwise scope of Algina-Keselman standardization. Both notes appear
+at either verbosity level. Interaction labels are combined, and family codes print as
 \code{between}, \code{within}, or \code{mixed}.
 }

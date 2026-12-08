@@ -9,9 +9,7 @@ get_cis(contrast_table, cc)
 \arguments{
 \item{contrast_table}{An original \code{emmGrid} contrast table from emmeans.}
 
-\item{cc}{\itemize{
-\item a critical constrant, to be used to calculate CIs.
-}}
+\item{cc}{Critical constant used to calculate confidence limits.}
 }
 \value{
 contrast_table - a summary table of the contrasts with the CI info added
@@ -20,10 +18,9 @@ contrast_table - a summary table of the contrasts with the CI info added
 Calculate CIs for a contrast table (emmeans object) given a critical constant
 }
 \details{
-Standard equally spaced polynomial trends over three or more levels,
-including polynomial interactions, retain estimates and tests but receive
-missing confidence limits. This is new PsyR behavior, not a legacy Psy rule.
-Summarised inputs are rejected because they lack contrast coefficients.
+Each estimable contrast receives limits equal to its estimate plus
+or minus \code{cc} times its standard error. When emmeans records a polynomial
+method for the table, printing adds a note about the level spacing or scores.
 }
 \examples{
 data(spacing)

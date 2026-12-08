@@ -37,15 +37,13 @@ Within-subject and between-by-within families require tables created with
 basis is checked by \code{\link[=check_emmeans_model]{check_emmeans_model()}}, even when \code{family_check} is
 \code{"warn"} or \code{"none"}. Changing the global afex option does not update
 existing tables; recreate the marginal means and contrasts instead.
-Standard equally spaced polynomial contrasts over three or more levels,
-including interactions containing a polynomial component, are flagged by
-\code{is_polynomial}. Their estimates and tests are retained, but confidence limits
-are missing and printed blank in both raw and standardized tables. Detection
-uses coefficients, so equivalent custom contrasts also match; unequal spacing
-is not inferred. Rows remain in correction counts and orthogonality checks.
-This suppression is new PsyR behavior, not a rule from the original Psy.
-Algina-Keselman standardized estimates and SEs are unavailable for polynomial
-rows outside its pairwise scaling scope; their raw effects remain available.}
+Every estimable contrast, including a polynomial trend, receives raw
+confidence limits. The Bird method scales these limits by the pooled sample
+SD. The Algina-Keselman method computes standardized estimates, SEs and
+limits for comparisons involving two repeated-measure cells. Other rows
+retain their raw intervals and count towards the same correction family.
+A polynomial method description retained by emmeans adds a table-level
+note about the level spacing or scores when the result is printed.}
 
 \item{method}{a single string - method for confidence interval computation -
 \code{"individual"} (alias \code{"ind"}), \code{"bonferroni"} (alias \code{"bf"}),
@@ -136,8 +134,9 @@ PsyR procedure. The table is attached to the result as \code{legacy_anova_table}
 The default is \code{FALSE}.}
 
 \item{verbose}{One non-missing logical value. Defaults to \code{FALSE}, printing
-only alpha, applicable SMR or Roy GCR parameters, and Bonferroni family
-size notes. Set to \code{TRUE} to also print averaging, F-statistic, family,
+alpha, applicable SMR or Roy GCR parameters, Bonferroni family size,
+polynomial-method and pairwise eligibility notes. Set to \code{TRUE} to
+also print averaging, F-statistic, family,
 factor, row-removal, orthogonality, dimension, and scaling details.}
 }
 \value{

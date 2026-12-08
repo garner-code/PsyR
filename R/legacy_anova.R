@@ -485,8 +485,9 @@
 #' Print a PsyR contrast table
 #'
 #' Numeric values print to three decimal places, with integer degrees of
-#' freedom and blank unavailable values. Polynomial indicators and the
-#' unadjusted p-value are hidden. Interaction component labels are combined
+#' freedom and blank unavailable values. Notes identify a polynomial method
+#' recorded by emmeans and any contrasts outside the pairwise scope of an
+#' Algina-Keselman scaled table. The unadjusted p-value is hidden. Interaction component labels are combined
 #' into a single printed `contrast` column when their metadata is available.
 #' Stored column names `df1`, `df2`, `p_adj`, and `method` print unchanged.
 #'

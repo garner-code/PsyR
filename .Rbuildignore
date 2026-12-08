@@ -2,10 +2,14 @@
 ^\.Rproj\.user$
 ^LICENSE\.md$
 ^README\.Rmd$
+^README\.html$
 ^\.positai$
 ^\.claude$
 ^CURRENT_MATURITY_AND_CONSTRAINTS\.md$
 ^FUNCTION_ADDITION_WORKFLOW\.md$
+^BONFERRONI_F_P_VALUE_REPORTING_PLAN\.md$
+^COMPUTE_CONTRAST_P_VALUE_TEST_REPORT\.md$
+^PSY_F_TEST_TABLE_REFERENCE\.md$
 ^scripts$
 ^PSY-source_no-touchy$
 ^references$

@@ -37,7 +37,8 @@ test_that("post-hoc mixed labels print together without altering stored tables",
         for (table in tables) {
             expect_true(all(new_names %in% names(table)))
             expect_false(any(old_names %in% names(table)))
-            expect_true(all(c("is_polynomial", "p_value") %in% names(table)))
+            expect_true("p_value" %in% names(table))
+            expect_false("is_polynomial" %in% names(table))
         }
         table <- tables[["bw"]]
         before <- serialize(table, NULL)

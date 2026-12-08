@@ -46,7 +46,7 @@ test_that("psyci exposes the new inferential schema", {
     expect_named(
         table,
         c(
-            "contrast", "is_polynomial", "estimate", "SE", "df1", "df2", "F_value", "F_crit",
+            "contrast", "estimate", "SE", "df1", "df2", "F_value", "F_crit",
             "p_value", "p_adj", "method", "sig", "lower",
             "upper"
         )

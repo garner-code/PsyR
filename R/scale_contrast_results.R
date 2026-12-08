@@ -224,22 +224,16 @@
         participating_rows <- abs(coefficients) > tol * coefficient_scale
         participating_keys <- unique(extraction_key[participating_rows])
         matched <- match(participating_keys, variance_key)
-        if (length(matched) != 2L || anyNA(matched)) {
-            if (isTRUE(extraction$is_polynomial[[index]])) return(NA_real_)
-            stop(
-                paste(
-                    "Each Algina-Keselman contrast must involve exactly two",
-                    "identifiable repeated-measure cells, as specified by",
-                    "the published pairwise method."
-                ),
-                call. = FALSE
-            )
+        if (anyNA(matched)) {
+            stop("Could not match the contrast to its repeated-measure cells.", call. = FALSE)
         }
+        if (length(matched) != 2L) return(NA_real_)
         sqrt(mean(scale_data$variance[matched]))
     }, numeric(1))
 }
 
-.scale_psyci_table_ak <- function(table, divisor, alpha, adjust) {
+.scale_psyci_table_ak <- function(table, extraction, alpha, adjust, scale_data) {
+    divisor <- .psyci_ak_contrast_scales(extraction, scale_data)
     scaled <- table
     scaled$estimate <- table$estimate / divisor
     scaled$SE <- table$SE / divisor
@@ -248,7 +242,7 @@
     for (column in c("lower", "upper", "ncp_lower", "ncp_upper")) {
         scaled[[column]] <- rep(NA_real_, nrow(table))
     }
-    keep <- !table$is_polynomial
+    keep <- !is.na(divisor)
     if (any(keep)) {
         interval <- algina_keselman_ci(
             estimate = table$estimate[keep],
@@ -274,10 +268,15 @@
             "."
         )
     )
-    if (any(table$is_polynomial & is.na(divisor))) {
+    unavailable <- !keep & is.finite(table$lower) & is.finite(table$upper)
+    if (any(unavailable)) {
         attr(scaled, "mesg") <- c(
             attr(scaled, "mesg"),
-            "Polynomial effects outside pairwise scaling have no Algina-Keselman standardized estimate or SE; raw effects are retained."
+            paste0(
+                "Algina\u2013Keselman standardization requires a comparison of two repeated-measure cells. ",
+                "Standardized estimates, SEs, and confidence limits are unavailable for the following contrasts: ",
+                paste(extraction$contrasts$label[unavailable], collapse = ", "), "."
+            )
         )
     }
     scaled
@@ -296,17 +295,13 @@
         NULL
     } else if (identical(standardized_ci, "algina_keselman")) {
         scale_data <- .psyci_ak_scale_data(model)
-        divisors <- lapply(
-            extractions,
-            .psyci_ak_contrast_scales,
-            scale_data = scale_data
-        )
         Map(
             .scale_psyci_table_ak,
             tables,
-            divisors,
+            extractions,
             alphas,
-            adjustments
+            adjustments,
+            MoreArgs = list(scale_data = scale_data)
         )
     } else {
         lapply(tables, .scale_psyci_table, divisor = scale_info$divisor)
@@ -341,8 +336,12 @@
 #' blank unavailable values. Only the PsyR adjusted p-value is displayed, as
 #' `p_adj`; degrees of freedom are `df1` and `df2`, and the procedure is
 #' `method`. Stored values
-#' retain full precision and use the same column names. Polynomial indicators
-#' are hidden, interaction labels are combined, and family codes print as
+#' retain full precision and use the same column names. A polynomial method
+#' description from emmeans prints once per table beneath the raw section.
+#' Combined tables and interactions may retain a description from one input
+#' or component. The scaled section identifies estimable contrasts outside
+#' the pairwise scope of Algina-Keselman standardization. Both notes appear
+#' at either verbosity level. Interaction labels are combined, and family codes print as
 #' `between`, `within`, or `mixed`.
 #'
 #' @param x A result returned by `psyci()`.
@@ -379,7 +378,7 @@ print.psyr_ci <- function(x, ..., verbose = isTRUE(attr(x, "verbose", exact = TR
         cat("Unavailable: ", scale_info$reason, ".\n", sep = "")
     } else if (identical(standardized_ci, "algina_keselman")) {
         if (verbose) cat("Scaling divisors are contrast-specific; see each table's scale column.\n")
-        .print_psyci_tables(scaled_tables, ..., verbose = verbose)
+        .print_psyci_tables(scaled_tables, ..., verbose = verbose, scaled_section = TRUE)
     } else {
         if (verbose) cat(
             "Scaling divisor (pooled sample SD): ",
@@ -387,7 +386,7 @@ print.psyr_ci <- function(x, ..., verbose = isTRUE(attr(x, "verbose", exact = TR
             "\n",
             sep = ""
         )
-        .print_psyci_tables(scaled_tables, ..., verbose = verbose)
+        .print_psyci_tables(scaled_tables, ..., verbose = verbose, scaled_section = TRUE)
     }
 
     invisible(x)
@@ -398,7 +397,7 @@ print.psyr_ci <- function(x, ..., verbose = isTRUE(attr(x, "verbose", exact = TR
     if (family %in% names(labels)) unname(labels[[family]]) else family
 }
 
-.print_psyci_tables <- function(tables, ..., verbose = FALSE) {
+.print_psyci_tables <- function(tables, ..., verbose = FALSE, scaled_section = FALSE) {
     table_names <- names(tables)
     displays <- lapply(seq_along(tables), function(index) {
         display <- .psyci_display_table(tables[[index]])
@@ -418,7 +417,7 @@ print.psyr_ci <- function(x, ..., verbose = isTRUE(attr(x, "verbose", exact = TR
     print.data.frame(display, ...)
     for (index in seq_along(tables)) {
         messages <- attr(tables[[index]], "mesg", exact = TRUE)
-        messages <- .psyci_visible_messages(messages, verbose)
+        messages <- .psyci_visible_messages(messages, verbose, scaled_section)
         if (length(messages) == 0L) next
         family <- if (is.null(table_names)) "" else paste0(" (", .psyci_family_label(table_names[[index]]), ")")
         cat("\nTable ", index, family, ":\n",
@@ -434,13 +433,20 @@ print.psyr_ci <- function(x, ..., verbose = isTRUE(attr(x, "verbose", exact = TR
     invisible(verbose)
 }
 
-.psyci_visible_messages <- function(messages, verbose) {
-    if (verbose) return(messages)
-    messages[grepl(
+.psyci_visible_messages <- function(messages, verbose, scaled_section = FALSE) {
+    if (!length(messages)) return(character())
+    polynomial_note <- startsWith(messages, "For this table, emmeans reports ")
+    pairwise_note <- startsWith(messages, "Algina\u2013Keselman standardization requires ")
+    if (scaled_section && any(pairwise_note)) {
+        messages[pairwise_note] <- paste(messages[pairwise_note],
+            "Raw estimates and confidence limits are reported above.")
+    }
+    visible <- verbose | polynomial_note | pairwise_note | grepl(
         paste0("^(PsyR used an alpha rate of:|",
                "Psy probability-calculator parameters for (SMR|Roy GCR):|",
                "PsyR used SMR parameter [pq] of:|",
                "PsyR Bonferroni confidence intervals and `p_adj` use )"),
         messages
-    )]
+    )
+    messages[visible & !(scaled_section & polynomial_note)]
 }

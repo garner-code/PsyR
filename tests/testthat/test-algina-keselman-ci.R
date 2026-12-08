@@ -179,13 +179,10 @@ test_that("psyci enforces the published scope of Algina-Keselman intervals", {
         list("Non-polynomial" = c(1, -3, 2)),
         adjust = "none"
     )
-    expect_error(
-        psyci(
-            mixed$model,
-            nonpairwise,
-            method = "ind",
-            standardized_ci = "algina_keselman"
-        ),
-        "exactly two"
+    result <- psyci(
+        mixed$model, nonpairwise, method = "ind", standardized_ci = "algina_keselman"
     )
+    expect_true(is.finite(result[[1L]]$lower))
+    scaled <- attr(result, "scaled_tables")[[1L]]
+    expect_true(all(is.na(scaled[c("estimate", "SE", "lower", "upper")])))
 })
