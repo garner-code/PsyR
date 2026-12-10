@@ -2,7 +2,7 @@
 title: "Between Subjects 2 x 2 Factorial Design with Simple Effects Contrasts"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{between_subjects_2x2_factorial-w-simple}
+  %\VignetteIndexEntry{Between Subjects 2 x 2 Factorial Design with Simple Effects Contrasts}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -24,7 +24,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -66,14 +66,14 @@ drive_sleepy |>
   stat_summary(fun = mean, geom = "point", size = 3, aes(group = sleep_deprivation)) +
   stat_summary(fun = mean, geom = "line", aes(group = sleep_deprivation)) +
   theme_classic(base_size = 14) +
-  theme(legend.position = c(.85, .50))
+  theme(legend.position = c(.15, .15))
 ```
 
 ## The Analysis
 
 Here we will generate the necessary statistical output from which to use PsyR to construct SCIs.
 
-To start, let's generate ANOVA output using `afex::aov_ez()`, and store it in the `aov_out` object. To do so, place `subID` in the "id" argument, `performance` in the "dv" argument, the `drive_sleepy` dataframe in the "data" argument, and our between-subjects factors as a vector in the "between" argument. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+To start, let's generate ANOVA output using `afex::aov_ez()`, and store it in the `aov_out` object. To do so, place `subID` in the "id" argument, `performance` in the "dv" argument, the `drive_sleepy` dataframe in the "data" argument, and our between-subjects factors as a vector in the "between" argument. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r model, message = FALSE, warning = FALSE}
 aov_out <- aov_ez(
@@ -224,7 +224,7 @@ output %>%
   unclass() %>%
   bind_rows() %>%
   mutate(sfx = coalesce(sleep_deprivation, nvh)) %>%
-  select(contrast, estimate:F_value, p_adj, F_crit, sig, lower, upper, sfx) %>%
+  select(contrast, sfx, estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper) %>%
   relocate(contrast, sfx) %>%
   flextable::flextable() %>%
   flextable::width(j = 2, width = 4, unit = "cm")

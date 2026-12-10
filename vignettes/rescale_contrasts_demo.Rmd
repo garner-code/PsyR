@@ -1,0 +1,494 @@
+---
+title: "Using PsyR to Rescale Contrasts"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Using PsyR to Rescale Contrasts}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+bibliography: references.bib
+---
+
+A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of coefficients within each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct appropriate Simultaneous Confidence Intervals (SCIs).
+
+- A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1. This is used when comparing between two subsets of averaged means.
+
+- A contrast in **integer scaling** (sometimes referred to as interaction scaling) is one in which the smallest absolute value of a coefficient is 1. Integer scaling is appropriate when assessing two factor interactions.
+
+- A contrast in **three-factor product interaction scaling** is one in which...
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>"
+)
+```
+
+```{r, flextable_settings, echo = FALSE}
+flextable::set_flextable_defaults(
+  theme_fun = "theme_apa",
+  table_align = "center",
+  digits = 4
+)
+```
+
+## The Packages
+
+To use PsyR to calculate confidence intervals for contrast effects, we will utilise a workflow with functions from [afex](https://www.rdocumentation.org/packages/afex/versions/1.4-1) to generate ANOVA output, and [emmeans](https://rvlenth.github.io/emmeans/) to obtain estimated marginal means and the required contrast estimates. So let's load those packages, and any others that are helpful for our workflow.
+
+```{r setup, message = FALSE, warning = FALSE}
+library(afex)
+library(emmeans)
+devtools::load_all()
+library(tidyverse)
+```
+
+## The Data
+
+To demonstrate the importance of appropriate contrast scaling, we need some data to play around with. Here we will use the `distraction` dataframe, which contains the results of a (3 x 3) within-subjects factorial design. *N* = 10 participants were asked to respond within a period of time to the presentation of a target stimulus viewed under three levels of auditory distraction (low, medium, high) and three levels of visual distraction (none, dissimilar, similar). The dependent variable is the number of trials upon which participants responded within the required time period to the target stimulus, with a higher score indicating better performance.
+
+Let's quickly tidy up the data, such that the auditory distraction factor is ordered Low, Medium, High, and that the visual distraction factor is ordered None, Dissimilar, Similar.
+
+```{r, sortfactors}
+distraction <- distraction %>%
+  mutate(
+    Auditory = fct_relevel(Auditory, 'Low', 'Medium', 'High'),
+    Visual = fct_relevel(Visual, 'None', 'Dissimilar', 'Similar'),
+    Subject = factor(Subject)
+  )
+```
+
+Let's also visualise the data.
+
+``` {r, vis_data, echo = FALSE, fig.width = 7, fig.height = 4}
+distraction %>% 
+  ggplot(aes(x = Auditory, y = Performance, colour = Visual, fill = Visual, shape = Visual)) +
+  stat_summary(fun = mean, geom = "point", size = 3, aes(group = Visual)) +
+  stat_summary(fun = mean, geom = "line", aes(group = Visual)) +
+  scale_shape_manual(values = c(21:24)) +
+  ylim(0, 19) +
+  theme_classic(base_size = 14) +
+  theme(legend.position = c(.15, .3))
+```
+
+## Preparing To Scale Our Contrasts
+
+Let's now generate ANOVA output and estimated marginal means pertaining to the `distraction` dataframe. For a more thorough explanation of this process, see the "Planned Contrast A-B Within-Subjects Design" vignette.
+
+```{r, aov, message = FALSE, warning = FALSE}
+afex_options(emmeans_model = "multivariate")
+
+aov_out <- aov_ez(
+  id = "Subject",
+  dv = "Performance",
+  data = distraction,
+  within = c("Auditory", "Visual"),
+  anova_table = list(correction = "none")
+)
+```
+
+```{r, gen_emms}
+emms_aud <- emmeans(
+  object = aov_out, 
+  specs = c("Auditory")
+)
+
+emms_vis <- emmeans(
+  object = aov_out, 
+  specs = c("Visual")
+)
+
+emms_int <- emmeans(
+  object = aov_out, 
+  specs = c("Auditory", "Visual")
+)
+```
+
+## The Contrasts
+
+To demonstrate the importance of appropriate scaling, we will create contrasts which compare the same two means but are differently scaled. Here, the following contrasts of interest will be defined.
+
+**Auditory Distraction Main Effects Contrasts**
+
+- "LowMed - High" ➞ The difference between the number of completed trials averaged across the low and medium auditory distraction conditions as compared to the number of completed trials in the high auditory distraction condition.
+
+- "Low - Med" ➞ The difference between the average number of completed trials when in the low auditory distraction condition as compared to the number of completed trials when in the high auditory distraction condition.
+
+**Visual Distraction Main Effects Contrasts**
+
+- "None - Some" ➞ The difference between the number of completed trials when in the no visual distraction condition as compared to the number of completed trials averaged across the dissimilar and similar visual distraction conditions.
+
+- "Dissim - Sim" ➞ The difference between the number of completed trials when in the dissimilar visual distraction condition as compared to the number of completed trials in the similar visual distraction condition.
+
+**Mean Difference Scaling**
+
+```{r, meandif}
+aud_md <- list(
+  "LowMed - High" = c(0.5, 0.5, -1),
+  "Low - Med" = c(1, -1, 0)
+)
+
+vis_md <- list(
+  "None - Some" = c(1, -0.5, -0.5),
+  "Dissim - Sim" = c(0, 1, -1)
+)
+```
+
+**Integer Scaling**
+
+```{r, int_scale}
+aud_integer <- list(
+  "LowMed - High" = c(1, 1, -2),
+  "Low - Med" = c(1, -1, 0)
+)
+
+vis_integer <- list(
+  "None - Some" = c(2, -1, -1),
+  "Dissim - Sim" = c(0, 1, -1)
+)
+```
+
+**Nonsense Scaling (for demonstration purposes only!)**
+
+```{r, nonsense_scale}
+aud_silly <- list(
+  "LowMed - High" = c(3, 3, -6),
+  "Low - Med" = c(2, -2, 0)
+)
+
+vis_silly <- list(
+  "None - Some" = c(6, -3, -3),
+  "Dissim - Sim" = c(0, 3, -3)
+)
+```
+
+## When Scaling Goes Wrong
+
+To understand why scaling affects the magnitude of an SCI, it is useful to understand how the sample value (the estimate) of a contrast is calculated. The sample value of a contrast, $\widehat{\psi}$, is calculated by summing the products of each coefficient vector and its respective sample mean. Let's demonstrate this by calculating $\widehat{\psi}$ for our two auditory main effects contrasts using each different type of scaling. Under the hood, this is how `emmeans::contrast()` calculates each contrast's "estimate".
+
+**Mean Difference Scaling**
+
+```{r, meandif_est}
+est_LowMed_High_md <- sum(c(0.5, 0.5, -1) * c(13, 12, 8))
+est_LowMed_High_md
+
+est_Low_Med_md <- sum(c(1, -1, 0) * c(13, 12, 8))
+est_Low_Med_md
+
+aud_md_fx <- contrast(
+  object = emms_aud,
+  method = aud_md
+)
+```
+```{r, md_fx_hidden, echo = FALSE}
+aud_md_fx |> 
+  as.data.frame() |> 
+  select(contrast:SE) |> 
+  flextable::flextable() |> 
+  flextable::width(j = 1, width = 5, unit = "cm")
+```
+
+**Integer Scaling**
+
+```{r, int_est}
+est_LowMed_High_int <- sum(c(1, 1, -2) * c(13, 12, 8))
+est_LowMed_High_int
+
+est_Low_Med_int <- sum(c(1, -1, 0) * c(13, 12, 8))
+est_Low_Med_int
+
+aud_integer_fx <- contrast(
+  object = emms_aud,
+  method = aud_integer
+)
+```
+```{r, integer_fx_hidden, echo = FALSE}
+aud_integer_fx |> 
+  as.data.frame() |> 
+  select(contrast:SE) |> 
+  flextable::flextable() |> 
+  flextable::width(j = 1, width = 5, unit = "cm")
+```
+
+**Nonsense Scaling**
+
+```{r, silly_est}
+est_LowMed_High_silly <- sum(c(3, 3, -6) * c(13, 12, 8))
+est_LowMed_High_silly
+
+est_Low_Med_silly <- sum(c(2, -2, 0) * c(13, 12, 8))
+est_Low_Med_silly
+
+aud_silly_fx <- contrast(
+  object = emms_aud,
+  method = aud_silly
+)
+```
+```{r, silly_fx_hidden, echo = FALSE}
+aud_silly_fx |> 
+  as.data.frame() |> 
+  select(contrast:SE) |> 
+  flextable::flextable() |> 
+  flextable::width(j = 1, width = 5, unit = "cm")
+```
+
+To understand why this impacts the magnitude of an SCI, recall that SCIs are calculated using the following formula: $$\widehat{\psi} ± CC · SE(\widehat{\psi})$$ As such, $\widehat{\psi}$ and $\text{SE}(\widehat{\psi})$, both of which vary with scaling, directly impact the magnitude of an SCI.
+
+## Using `PsyR::rescale_contrasts()`
+
+To easily rescale contrasts (so as to avoid creating sample estimates, SEs, and SCIs of improper magnitude), PsyR provides the `rescale_contrasts()` function. This takes in a `base::list()` of contrasts, a string to indicate the desired scaling mode, and an integer (where 0 indicates mean difference scaling, 1 indicates interaction scaling, and 2 indicates a three-factor product interaction). Let's use it to rescale our nonsense contrasts.
+
+```{r, rescale_silly}
+aud_scaled <- rescale_contrasts(
+  contrasts = aud_silly, 
+  mode = "mean_difference", 
+  interaction_order = 0
+)
+aud_scaled
+
+vis_scaled <- rescale_contrasts(
+  contrasts = vis_silly, 
+  mode = "mean_difference", 
+  interaction_order = 0
+)
+vis_scaled
+```
+
+For more information, call the help function:
+
+``` {r, get_help, eval = FALSE}
+?rescale_contrasts()
+```
+
+## Comparing SCIs With and Without Appropriate Scaling
+
+The following output demonstrates how the magnitude of SCIs differ depending upon the scaling of a contrast.
+
+``` {r, hidden_interaction_fx, echo = FALSE}
+md_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_md, vis_md)
+)
+
+integer_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_integer, vis_integer)
+)
+
+silly_int <- contrast(
+  object = emms_int,
+  interaction = list(aud_silly, vis_silly)
+)
+```
+
+```{r, hidden_visfx, echo = FALSE}
+vis_md_fx <- contrast(
+  object = emms_vis,
+  method = vis_md
+)
+
+vis_integer_fx <- contrast(
+  object = emms_vis,
+  method = vis_integer
+)
+
+vis_silly_fx <- contrast(
+  object = emms_vis,
+  method = vis_silly
+)
+```
+
+```{r, md_scis}
+md_scis <- psyci(
+  model = aov_out, 
+  contrast_tables = c(aud_md_fx, vis_md_fx, md_int),
+  method = "bf"
+)
+```
+
+```{r, md_scis_hidden, echo = FALSE}
+display_md_scis <- md_scis %>%
+  unclass() %>%
+  bind_rows() %>%
+  mutate(
+    Auditory = coalesce(Auditory_custom, contrast),
+    Visual = coalesce(Visual_custom, contrast)
+  ) %>%
+  select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
+  relocate(Auditory, Visual)
+
+display_md_scis[1, 2] <- NA
+display_md_scis[2, 1] <- NA
+
+flextable::flextable(display_md_scis) |> 
+  flextable::width(j = 1:2, width = 5, unit = "cm")
+```
+
+```{r, integer_scis}
+integer_scis <- psyci(
+  model = aov_out, 
+  contrast_tables = c(aud_integer_fx, vis_integer_fx, integer_int),
+  method = "bf"
+)
+```
+
+```{r, integer_scis_hidden, echo = FALSE}
+display_integer_scis <- integer_scis %>%
+  unclass() %>%
+  bind_rows() %>%
+  mutate(
+    Auditory = coalesce(Auditory_custom, contrast),
+    Visual = coalesce(Visual_custom, contrast)
+  ) %>%
+  select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
+  relocate(Auditory, Visual)
+
+display_integer_scis[1, 2] <- NA
+display_integer_scis[2, 1] <- NA
+
+flextable::flextable(display_integer_scis) |> 
+  flextable::width(j = 1:2, width = 5, unit = "cm")
+```
+
+```{r, silly_scis}
+silly_scis <- psyci(
+  model = aov_out, 
+  contrast_tables = c(aud_silly_fx, vis_silly_fx, silly_int),
+  method = "bf"
+)
+```
+
+```{r, silly_scis_hidden, echo = FALSE}
+display_silly_scis <- silly_scis %>%
+  unclass() %>%
+  bind_rows() %>%
+  mutate(
+    Auditory = coalesce(Auditory_custom, contrast),
+    Visual = coalesce(Visual_custom, contrast)
+  ) %>%
+  select(estimate, SE, lower, upper, Auditory, Visual) %>%
+  slice(c(1, 3, 5)) %>%
+  relocate(Auditory, Visual)
+
+display_silly_scis[1, 2] <- NA
+display_silly_scis[2, 1] <- NA
+
+flextable::flextable(display_silly_scis) |> 
+  flextable::width(j = 1:2, width = 5, unit = "cm")
+```
+
+## Rescaling for a (3 x 3) x 2 design
+
+In a three factor design it can be necessary to scale product-interaction contrasts in a manner other than mean-difference or integer scaling. Suppose that in the current example, a follow-up study was conducted where in addition to assessing the impact of auditory and visual distractors, participants were randomly assigned to one of two levels of a between-subjects drug intervention. Here, one group were given Drug X, and the other group were given a placebo control. The data look as follows.
+
+```{r, fake_data, echo = FALSE, warning = FALSE, message = FALSE}
+df <- distraction |> 
+  mutate(
+    Subject = as.integer(Subject),
+    Drug = ifelse(Subject < 6, "drug_x", "placebo")
+  )
+
+aov_drug <- aov_ez(
+  id = "Subject",
+  dv = "Performance",
+  data = df,
+  within = c("Auditory", "Visual"),
+  between = "Drug",
+  anova_table = list(correction = "none")
+)
+
+drug_emms <- emmeans(aov_drug, ~ Auditory *  Visual * Drug)
+```
+``` {r, vis_drug, fig.width = 7, fig.height = 4, echo = FALSE}
+df |> 
+  mutate(Drug = as.factor(Drug)) |> 
+  ggplot(aes(x = Auditory, y = Performance, colour = Visual, fill = Visual, shape = Visual)) +
+  stat_summary(fun = mean, geom = "point", size = 3, aes(group = Visual)) +
+  stat_summary(fun = mean, geom = "line", aes(group = Visual)) +
+  scale_shape_manual(values = c(21:24)) +
+  ylim(0, 20) +
+  theme_classic(base_size = 14) +
+  facet_wrap(Drug ~ .) +
+  theme(
+    legend.position = c(.12, .22),
+    legend.key.size = unit(0.2, "cm"),
+    strip.background = element_blank()
+  )
+```
+
+
+
+Suppose the following main effects contrasts were defined.
+
+```{r, drug_contrasts}
+aud_md <- list(
+  "LowMed - High" = c(0.5, 0.5, -1)
+)
+
+vis_md <- list(
+  "None - Some" = c(1, -0.5, -0.5)
+)
+
+drug_md <- list(
+  "X - Placebo" = c(1, -1)
+)
+```
+
+Such that the resulting product interaction contrast was as follows:
+
+```{r, drug_int}
+drug_int <- list(
+  "drug_int" = c(0.5, 0.5, -1, -0.25, -0.25, 0.5, -1, 0.5, 0.5, 
+                 -0.5, -0.5, 1, 0.25, 0.25, -0.5, 1, -0.5, -0.5)
+)
+```
+
+However, a product interaction contrast in a three factor design requires different scaling so as to produce accurate SCIs. Let's rescale this contrast using `rescale_contrasts()`.
+
+```{r, rescale_drug_int}
+drug_scaled <- rescale_contrasts(
+  contrasts = drug_int,
+  mode = "interaction",
+  interaction_order = 2 #2 indicates we want to scale for a three-factor interaction
+)
+
+names(drug_scaled)[names(drug_scaled) == "drug_int"] <- "drug_scaled"
+drug_scaled
+```
+
+Again, and as a result of how $\widehat{\psi}$ and $\text{SE}(\widehat{\psi})$ are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
+
+```{r, compare_scis, warning = FALSE}
+drug_int_fx <- contrast(
+  object = drug_emms,
+  method = drug_int
+)
+
+drug_scaled_fx <- contrast(
+  object = drug_emms,
+  method = drug_scaled
+)
+
+drug_scis <- psyci(
+  model = aov_drug, 
+  contrast_tables = c(drug_int_fx, drug_scaled_fx),
+  method = "bf"
+)
+```
+
+```{r, compare_scis_hidden, echo = FALSE}
+drug_scis |> 
+  unclass() |> 
+  bind_rows() |> 
+  select(contrast, estimate, SE, lower, upper) |> 
+  flextable::flextable()
+```
+
+------------------------------------------------------------------------
+
+```{r, echo = FALSE, fig.align = 'center', out.width = '50%'}
+knitr::include_graphics("../man/figures/logo.png")
+```
+
+------------------------------------------------------------------------

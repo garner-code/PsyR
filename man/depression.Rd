@@ -3,16 +3,16 @@
 \docType{data}
 \name{depression}
 \alias{depression}
-\title{depression - patient happiness scores from pre to post and to follow up}
+\title{depression data - 3 x (3)}
 \format{
 \subsection{\code{depression}}{
 
 A data frame with 45 rows and 5 columns:
 \describe{
-\item{Group}{Treatment Group: Tmt1 (treatment 1), Tmt2, Ctrl}
-\item{GrpNum}{Numerical vrsn of Group (1, 2, or 3)}
+\item{Group}{Treatment Group: Tmt1, Tmt2, Ctrl}
+\item{GrpNum}{Numerical version of Group (1, 2 , or 3)}
 \item{Time}{Timepoint of happiness measurement - Pre, Post, FU}
-\item{Happiness}{Happiness score: higher is better}
+\item{Happiness}{Happiness score: higher indicates greater happiness}
 \item{Subject}{Subject number}
 ...
 }
@@ -25,8 +25,12 @@ A data frame with 45 rows and 5 columns:
 depression
 }
 \description{
-Data showing happiness scores from 15 patients. Scores taken at Pre, Post and
-Follow Up (FU) to a treatment programme. Patients are allocated to one of three
-Treatment Groups (Tmt1, Tmt2, Ctrl).
+The \code{depression} dataframe contains the results of a longitudinal study
+examining the impact of treatments for depression on N = 15 patients.
+Patients were randomly assigned to one of 3 treatment conditions
+(Treatment 1, Treatment 2, or a waitlist Control), and their happiness was
+measured at 3 occasions (pre-treatment, immediately post-treatment, and at a
+follow-up). The dependent variable is happiness, with a higher score being
+indicative of greater happiness.
 }
 \keyword{datasets}

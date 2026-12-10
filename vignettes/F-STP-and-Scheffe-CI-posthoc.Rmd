@@ -2,7 +2,7 @@
 title: "F-STP and Scheffé SCIs Posthoc"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{F-STP-and-Scheffe-CI-posthoc}
+  %\VignetteIndexEntry{F-STP and Scheffé SCIs Posthoc}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, loadpackages, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -78,7 +78,7 @@ fatigue %>%
 
 Here we will conduct an overall ANOVA-F test. If this returns a significant result (where F \> F~c~), we shall follow this up by constructing contrasts of interest, and then simultaneously testing said contrasts.
 
-To generate and store this ANOVA-F test, let's do the following. Create the `aov_out` object, and then call `afex::aov_ez`. Place `id` in the "id" argument, `Errors` in the "dv" argument, the `fatigue` dataframe in the "data" argument, and our between-subjects factor `Group` in the "between" argument. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+To generate and store this ANOVA-F test, let's do the following. Create the `aov_out` object, and then call `afex::aov_ez`. Place `id` in the "id" argument, `Errors` in the "dv" argument, the `fatigue` dataframe in the "data" argument, and our between-subjects factor `Group` in the "between" argument. Let's also tell "anova_table" to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r, aov, message = FALSE, warning = FALSE}
 aov_out <- aov_ez(
@@ -158,21 +158,46 @@ We may now use PsyR to generate SCIs and *p*-values for each of our contrast est
 
 - The method is set as "ph", creating confidence intervals (estimate ± SE · cc) using a post-hoc method [@bird2002].
 
+- legacy_summary is set as "TRUE". While setting this argument to TRUE is not necessary for the analysis to run, it can be useful when trying to understand how PsyR calculates statistical output.
+This will output a summary table containing each contrasts' sum of squares, degrees of freedom, mean squares error, F statistic, relevant F~c~, and adjusted *p* value. 
+
 Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
 
 ```{r, psyci}
 contrasts_w_cis <- psyci(
   model = aov_out,
   contrast_tables = list(btwn_fx),
-  method = "ph"
+  method = "ph",
+  legacy_summary = TRUE
 )
 ```
 
-```{r, kable_output, echo = FALSE}
+**Summary Table**
+
+``` {r, manual_summary_table, echo = FALSE}
+sum_tab <- tibble(
+  Label = c("Fatigue - Alert", "Extreme - Mod, Mild", "Low - High", "Alert - Mild", ""),
+  Source = c("B1", "B2", "B3", "B4", "Error"),
+  SS = c(297.00, 412.50, 539.00, 22.00, 378.00),
+  df = c(1, 1, 1, 1, 40),
+  MS = c(297.00, 412.50, 539.00, 22.00, 9.45),
+  F = c(31.43, 43.65, 57.04, 2.33, ""),
+  F_crit = c(8.52, 8.52, 8.52, 8.52, ""),
+  p_adj = c("0.000", "0.000", "0.000", .514, "")
+)
+
+flextable::flextable(sum_tab) |> 
+  flextable::width(j = 1, width = 5, unit = "cm")
+  
+```
+
+**PsyR SCI Output**
+
+```{r, flex_output, echo = FALSE}
 contrasts_w_cis |> 
   unclass() |> 
   bind_rows() |> 
-  select(contrast, estimate:F_value, p_adj, F_crit, sig, lower, upper) |>
+  select(contrast, estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper) |>
   flextable::flextable() |> 
   flextable::width(j = 1, width = 5, unit = "cm")
 ```

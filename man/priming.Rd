@@ -3,7 +3,7 @@
 \docType{data}
 \name{priming}
 \alias{priming}
-\title{Priming lexical decision task data}
+\title{Priming lexical decision task data - (3 x 3)}
 \format{
 \subsection{\code{priming}}{
 
@@ -11,7 +11,7 @@ A data frame with 45 rows and 3 columns:
 \describe{
 \item{Subject}{Subject ID}
 \item{Prime}{Within-subjects condition: Stereotypical, Atypical, or Neutral}
-\item{ReactionTime}{Reaction time in tenths of a second}
+\item{ReactionTime}{Reaction time in tenths of a second, lower = faster RT}
 }
 }
 }
@@ -22,16 +22,13 @@ Dr. Melanie Gleitzman, UNSW
 priming
 }
 \description{
-A synthetic dataset modeling a lexical decision task
-used to investigate automatic activation of stereotypes through priming.
-Participants are subliminally primed with a social category label
-(e.g., "unemployed" or "elderly") before responding to target words.
-The target words are either stereotypical attributes, atypical attributes,
-or neutral words. The dependent variable is reaction time (in tenths of a second).
-}
-\details{
-Priming is hypothesized to enhance recognition for stereotypical attributes
-(i.e., faster reaction times), and inhibit recognition for atypical attributes,
-relative to neutral words.
+The \code{priming} dataframe contains the results of a lexical decision-making
+task used to investigate automatic activation of stereotypes through priming.
+N = 15 participants were subliminally primed with a social category label
+(e.g., "unemployed" or "elderly") before responding to target words. The
+target words were either stereotypical attributes, atypical attributes, or
+neutral words, such that there are 3 levels of the independent variable. The
+dependent variable is reaction time (in tenths of a second), where a faster
+reaction time is indicative of a greater priming effect.
 }
 \keyword{datasets}

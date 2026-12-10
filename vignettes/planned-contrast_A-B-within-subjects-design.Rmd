@@ -2,7 +2,7 @@
 title: "Planned Contrast A-B Within-Subjects Design"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-contrast_A-B-within-subjects-design}
+  %\VignetteIndexEntry{Planned Contrast A-B Within-Subjects Design}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -31,7 +31,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -78,7 +78,7 @@ distraction %>%
 
 ## The Analysis
 
-Let's now begin laying the foundation for the eventual creation of SCIs pertaining to our contrasts of interest. First, let's generate and store ANOVA output. To do so, create the object `aov_out`, within which we will store the output of an `afex::aov_ez()` call. Place the `Subject` column in the "ID" argument, `Performance` as the dependent variable, `distraction` as the dataframe, and `Auditory` and `Visual` as the within-subjects factors. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+Let's now begin laying the foundation for the eventual creation of SCIs pertaining to our contrasts of interest. First, let's generate and store ANOVA output. To do so, create the object `aov_out`, within which we will store the output of an `afex::aov_ez()` call. Place the `Subject` column in the "ID" argument, `Performance` as the dependent variable, `distraction` as the dataframe, and `Auditory` and `Visual` as the within-subjects factors. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r, aov, message = FALSE, warning = FALSE}
 afex_options(emmeans_model = "multivariate")
@@ -224,7 +224,7 @@ display <- output %>%
     Auditory = coalesce(Auditory_custom, contrast),
     Visual = coalesce(Visual_custom, contrast)
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Auditory, Visual) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Auditory, Visual) %>%
   relocate(Auditory, Visual)
 
 display[1, 2] <- NA
@@ -233,7 +233,8 @@ display[3, 1] <- NA
 display[4, 1] <- NA
 
 flextable::flextable(display) |> 
-  flextable::width(j = 1:2, width = 5, unit = "cm")
+  flextable::width(j = 1:2, width = 5, unit = "cm") |> 
+  flextable::fontsize(j = 1, size = 10)
 ```
 
 As the chosen A and B contrasts are orthogonal, it is also valid to conduct an analysis controlling the type I error rate at the Per Contrast Error Rate (PCER). To do so, follow the same steps as in the planned analysis, but set "method" as `"ind"`.
@@ -254,7 +255,7 @@ display_ind <- output_ind %>%
     Auditory = coalesce(Auditory_custom, contrast),
     Visual = coalesce(Visual_custom, contrast)
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Auditory, Visual) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Auditory, Visual) %>%
   relocate(Auditory, Visual)
 
 display_ind[1, 2] <- NA
@@ -263,7 +264,8 @@ display_ind[3, 1] <- NA
 display_ind[4, 1] <- NA
 
 flextable::flextable(display_ind) |> 
-  flextable::width(j = 1:2, width = 5, unit = "cm")
+  flextable::width(j = 1:2, width = 5, unit = "cm") |> 
+  flextable::fontsize(j = 1, size = 10)
 ```
 
 ## The Interpretation

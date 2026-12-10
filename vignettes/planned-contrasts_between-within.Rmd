@@ -2,7 +2,7 @@
 title: "Planned Contrasts Analysis for Between- x Within-Subjects Designs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-contrasts_between-within}
+  %\VignetteIndexEntry{Planned Contrasts Analysis for Between- x Within-Subjects Designs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -31,7 +31,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -81,7 +81,7 @@ depression %>%
 
 Here we will obtain and store the necessary output from which to use PsyR to generate SCIs.
 
-To start, we must generate ANOVA output pertaining to our data. To do so, let's specify that we want a multivariate analysis, using `afex::afex_options()`. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. Take in the `Subject` column to identify subjects, the `Happiness` column as the dependent variable, the `depression` dataframe, the `Group` column as the between-subjects factor, and the `Time` column as the within-subjects factor. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+To start, we must generate ANOVA output pertaining to our data. To do so, let's specify that we want a multivariate analysis, using `afex::afex_options()`. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. Take in the `Subject` column to identify subjects, the `Happiness` column as the dependent variable, the `depression` dataframe, the `Group` column as the between-subjects factor, and the `Time` column as the within-subjects factor. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r aov, message = FALSE, warning = FALSE}
 afex_options(emmeans_model = "multivariate")
@@ -232,7 +232,7 @@ output <- psyci(
   method = "bf"
 ) 
 ```
-```{r, kable_output, echo = FALSE}
+```{r, flex_output, echo = FALSE}
 display <- output %>%
   unclass() %>%
   bind_rows() %>%
@@ -240,7 +240,7 @@ display <- output %>%
     Group = coalesce(contrast, Group_custom),
     Time = coalesce(contrast, Time_custom)
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Group, Time) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Group, Time) %>%
   relocate(Group, Time)
 
 display[3, 1] <- NA
@@ -249,7 +249,8 @@ display[1, 2] <- NA
 display[2, 2] <- NA
 
 flextable::flextable(display) |> 
-  flextable::width(j = 1:2, width = 3, unit = "cm")
+  flextable::width(j = 1:2, width = 3, unit = "cm") |> 
+  flextable::fontsize(j = 1:2, size = 10)
 ```
 
 ## The Interpretation

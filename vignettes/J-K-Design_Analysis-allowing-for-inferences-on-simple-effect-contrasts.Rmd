@@ -2,7 +2,7 @@
 title: "J x K Design Allowing Simple Effects Inferences"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{J-K-Design_inference-on-simple-effects}
+  %\VignetteIndexEntry{J x K Design Allowing Simple Effects Inferences}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, loadpackages, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -60,13 +60,9 @@ experience <- experience %>%
       Experience,
       levels = c("10yrs", "3yrs", "<1yr")
     ),
-    Therapy = factor(Therapy,
-      levels = c(
-        "Behavioural",
-        "Cognitive",
-        "Psychotherapy",
-        "Group"
-      )
+    Therapy = factor(
+      Therapy,
+      levels = c("Behavioural", "Cognitive", "Psychotherapy", "Group")
     )
   )
 ```
@@ -87,7 +83,7 @@ experience %>%
 
 Here we will generate the necessary statistical output from which to demonstrate various methods for simple effects analysis with SCIs.
 
-To start, let's generate output pertaining to a two-way ANOVA model of the current data. To do so, create the object `aov_out` by calling `afex::aov_ez()`. Place the `SubjID` column in the "ID" argument, `Outcome` as our dependent variable, `experience` as our dataframe, and `Experience` and `Therapy` as our between-subjects factors. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+To start, let's generate output pertaining to a two-way ANOVA model of the current data. To do so, create the object `aov_out` by calling `afex::aov_ez()`. Place the `SubjID` column in the "ID" argument, `Outcome` as our dependent variable, `experience` as our dataframe, and `Experience` and `Therapy` as our between-subjects factors. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 Next, create the `emms` object by calling `emmeans::emmeans()` and specify that we want to take in `aov_out` and output according to both `Experience` and `Therapy`. Running this code will give us the cell means for each of the twelve possible cells of the between-subjects independent variables. Note that the displayed output, both here and throughout the remainder of this vignette, will be curated such that only correct and relevant output is shown.
 
@@ -268,11 +264,13 @@ display_bf <- output_bf %>%
     Experience = coalesce(contrast, Experience_custom),
     Therapy = coalesce(Therapy, Therapy_custom),
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Experience, Therapy) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Experience, Therapy) %>%
   relocate(Experience, Therapy)
 
 flextable::flextable(display_bf) |> 
-    flextable::width(j = 1:2, width = 4, unit = "cm")
+  flextable::width(j = 1:2, width = 5, unit = "cm") |> 
+  flextable::fontsize(j = 1:2, size = 9) |> 
+  flextable::fontsize(j = 3:11, size = 10)
 ```
 
 ### Post-Hoc Analysis with a Scheffé adjustment
@@ -307,11 +305,13 @@ display_ph <- output_ph %>%
     Experience = coalesce(contrast, Experience_custom),
     Therapy = coalesce(Therapy, Therapy_custom),
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Experience, Therapy) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Experience, Therapy) %>%
   relocate(Experience, Therapy)
 
 flextable::flextable(display_ph)|> 
-  flextable::width(j = 1:2, width = 4, unit = "cm")
+  flextable::width(j = 1:2, width = 4, unit = "cm") |> 
+  flextable::fontsize(j = 1:2, size = 9) |> 
+  flextable::fontsize(j = 3:11, size = 10)
 ```
 
 ### Standard Analysis with Independent Families
@@ -374,7 +374,7 @@ display_ind <- output_ind %>%
     Experience = coalesce(contrast, Experience_custom),
     Therapy = coalesce(contrast, Therapy_custom),
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Experience, Therapy) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Experience, Therapy) %>%
   relocate(Experience, Therapy)
 
 display_ind[3, 1] <- NA
@@ -384,7 +384,10 @@ display_ind[1, 2] <- NA
 display_ind[2, 2] <- NA
 
 flextable::flextable(display_ind)|> 
-  flextable::width(j = 1:2, width = 4, unit = "cm")
+  flextable::width(j = 2, width = 4, unit = "cm") |>
+  flextable::width(j = 9, width = 0.5, unit = "cm") |>
+  flextable::fontsize(j = 1:2, size = 9) |> 
+  flextable::fontsize(j = 3:11, size = 10)
 ```
 
 ## The Interpretation

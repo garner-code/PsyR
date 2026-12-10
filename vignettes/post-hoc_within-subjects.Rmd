@@ -1,8 +1,8 @@
 ---
-title: "Post-Hoc Within-Subjects ANOVA via SCIs"
+title: "Post-Hoc Within-Subjects ANOVA with SCIs"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{post-hoc_within-subjects}
+  %\VignetteIndexEntry{Post-Hoc Within-Subjects ANOVA with SCIs}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 bibliography: references.bib
@@ -31,7 +31,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -79,7 +79,7 @@ kevin_within %>%
 
 Here we will generate and store ANOVA output pertaining to our data. If the maximal contrast yields a Hotelling's T^2^ statistic that is larger than or equal to the ANOVA F critical [@hotelling1931], one may define and then simultaneously test contrasts of interest. Further, we will use PsyR to generate SCIs from which to gain insight into the directionality and magnitude of the effects captured our chosen contrasts.
 
-The following code builds towards this approach. To start, let's use `afex::afex_options()` to specify that our analysis will be multivariate. Next. we will generate ANOVA output using `afex::aov_ez()` and store it in the `aov_out` object. `afex::aov_ez()` will take in the `Subject` column to identify subjects, the `Score` column as the dependent variable, `kevin_within` as the dataframe, and set the `Session` column as the within-subjects factor. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+The following code builds towards this approach. To start, let's use `afex::afex_options()` to specify that our analysis will be multivariate. Next. we will generate ANOVA output using `afex::aov_ez()` and store it in the `aov_out` object. `afex::aov_ez()` will take in the `Subject` column to identify subjects, the `Score` column as the dependent variable, `kevin_within` as the dataframe, and set the `Session` column as the within-subjects factor. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r model, message = FALSE, warning = FALSE}
 afex_options(emmeans_model = "multivariate")
@@ -166,8 +166,33 @@ output <- psyci(
 output |> 
   unclass() |> 
   bind_rows() |> 
-  select(contrast, estimate:F_value, p_adj, F_crit, sig, lower, upper) |>
+  select(contrast, estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper) |>
   flextable::flextable()
+```
+
+Here, an SCI has not been calculated for the "FU - Pre" contrast. This is because PsyR has flagged this contrast as polynomial, such that construction of an SCI is inappropriate. To print text detailing how PsyR has produced statistical output, including when it has detected a polynomial contrast, set the "verbose" argument to TRUE. For example:
+
+``` {r, verbose_example, eval = FALSE}
+output <- psyci(
+  model = aov_out, 
+  contrast_tables = cont_res, 
+  method = "ph",
+  verbose = TRUE
+)
+
+#>   family   contrast estimate    SE df1 df2 F_value F_crit p_adj    lower  upper
+#> 1 within Post - Pre    3.000 0.632   1   4  22.500 25.472 0.059   -0.192  6.192
+#> 2 within  FU - Post    3.000 2.702   1   4   1.233 25.472 0.668   -10.636 16.636
+#> 3 within   FU - Pre    6.000 2.345   1   4   6.545 25.472 0.234                   
+#> Table 1 (within):
+#> PsyR suppressed confidence intervals for polynomial contrasts (is_polynomial = TRUE).
+#> PsyR reports `F_value` as the ordinary F(1, df2) contrast statistic.
+#> Family-wise correction assumes current contrasts are: within subject contrasts
+#> PsyR used an alpha rate of: 0.05
+#> PsyR assumed within subject factor(s) are: Session
+#> PsyR used post-hoc within dimension of: 2
+#> PsyR found no non-contrast rows to drop.
+#> Orthogonality with other tables was not applicable because only one table was supplied.
 ```
 
 ## The Interpretation
@@ -177,8 +202,6 @@ By examining the generated SCIs, we can confirm that there is insufficient evide
 - Compared to pre-intervention, scores at post-intervention may have improved by up to 6.19 units, or may have regressed by 0.19 units.
 
 - Compared to post-intervention, participants at follow up may have improved by up to 16.64 units, or may have regressed by 10.64 units.
-
-- Compared to pre-intervention, participants at follow up may have improved by up to 17.84 units, or may have regressed by 5.84 units.
 
 ------------------------------------------------------------------------
 

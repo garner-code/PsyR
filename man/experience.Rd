@@ -3,16 +3,16 @@
 \docType{data}
 \name{experience}
 \alias{experience}
-\title{experience - patient experience data}
+\title{Experience of therapist data - 3 x 4}
 \format{
 \subsection{\code{experience}}{
 
 A data frame with 132 rows and 5 columns:
 \describe{
-\item{Experience}{Yrs experience of therapist: 10, 3, or <1}
+\item{Experience}{Years experience of therapist: 10, 3, or <1}
 \item{Therapy}{Therapy type: Behavioural, Cognitive, Psychotherapy or Group}
 \item{GrpNum}{Group number: 1-12}
-\item{Outcome}{Patient wellbeing score: higher is better}
+\item{Outcome}{Patient wellbeing score: higher indicates greater wellbeing}
 \item{SubjID}{Subject ID}
 ...
 }
@@ -25,8 +25,10 @@ A data frame with 132 rows and 5 columns:
 experience
 }
 \description{
-A study examining the effect of experience of therapist and type of therapy
-on patient outcome. 132 patients are randomly allocated to one of 12 groups
-in a 3 x 4 two-way factorial design (between-groups).
+The \code{experience} dataframe contains the results of a between-subjects
+experiment on N = 132 participants examining the interaction between years
+of experience held by a therapist (10, 3, or less than 1) and type of therapy
+(Behavioural, Cognitive, Psychotherapy and Group). A higher score on the
+dependent variable (therapy outcome) is indicative of improved mental health.
 }
 \keyword{datasets}

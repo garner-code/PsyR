@@ -2,7 +2,7 @@
 title: "Planned Factorial Analysis of Mixed Designs with Simple Effects"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{planned-factorial_mixed-designs_simple-effects}
+  %\VignetteIndexEntry{Planned Factorial Analysis of Mixed Designs with Simple Effects}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-library(PsyR)
+devtools::load_all()
 library(tidyverse)
 ```
 
@@ -80,7 +80,7 @@ depression %>%
 
 Here we will obtain and store the necessary output from which to use PsyR to construct SCIs.
 
-To start, we must generate ANOVA output pertaining to our data. To do so, let's specify that we want a multivariate analysis, using `afex::afex_options()`. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. Take in the `Subject` column to identify subjects, the `Happiness` column as the dependent variable, the `depression` dataframe, the `Group` column as the between-subjects factor, and the `Time` column as the within-subjects factor. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
+To start, we must generate ANOVA output pertaining to our data. To do so, let's specify that we want a multivariate analysis, using `afex::afex_options()`. Next, create a new object `aov_out`, and then call `afex::aov_ez()`. Take in the `Subject` column to identify subjects, the `Happiness` column as the dependent variable, the `depression` dataframe, the `Group` column as the between-subjects factor, and the `Time` column as the within-subjects factor. Let’s also tell “anova_table” to not enact any corrections. Note that the generation and storage of `afex::aov_ez()` output in this specific manner is essential for downstream compatibility with functions in the `emmeans` package, and for eventual generation of SCIs with PsyR.
 
 ```{r aov, message = FALSE, warning = FALSE}
 afex_options(emmeans_model = "multivariate")
@@ -316,7 +316,7 @@ Next, we will call psyci() and input the following.
 
 ```{r, psyci}
 all_fx <- list(win_fx, btwn_fx, int_fx, win_sfx, btwn_sfx)
-alphas = 3*.05 # 3 * alpha / nk
+alphas = 3 * .05
 family_group <- rep("all_factorial", length(all_fx))
 
 output <- psyci(
@@ -335,7 +335,7 @@ display <- output %>%
    Group = coalesce(contrast, Group_custom),
    Time = coalesce(contrast, Time_custom),
   ) %>%
-  select(estimate:F_value, p_adj, F_crit, sig, lower, upper, Group, Time) %>%
+  select(estimate, SE, df1, df2, F_value, F_crit, p_adj, lower, upper, Group, Time) %>%
   relocate(Group, Time)
 
 display[1, 1] <- NA
@@ -344,7 +344,9 @@ display[3, 2] <- NA
 display[4, 2] <- NA
 
 flextable::flextable(display) |> 
-  flextable::width(j = 2, width = 3, unit = "cm")
+  flextable::width(j = 2, width = 3, unit = "cm") |> 
+  flextable::fontsize(j = 1:2, size = 9) |> 
+  flextable::fontsize(j = 3:11, size = 10)
 ```
 
 ## The Interpretation
