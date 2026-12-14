@@ -3,8 +3,7 @@
 \name{cc_smr}
 \alias{cc_smr}
 \title{Convert the critical constant for the SMR test into a critical constant for the
-computation of confidence intervals. This takes the square root of the SMR parameter
-output by smr_crit, as per Bird & Hadzi-Pavlovic (2005), page 360.}
+computation of confidence intervals.}
 \usage{
 cc_smr(p, q, v_e, alpha, n_sim = 1e+05, seed = NULL)
 }
@@ -28,8 +27,7 @@ Default is NULL.}
 Numeric. The critical value for the confidence interval computation.
 }
 \description{
-Convert the critical constant for the SMR test into a critical constant for the
-computation of confidence intervals. This takes the square root of the SMR parameter
+This takes the square root of the SMR parameter
 output by smr_crit, as per Bird & Hadzi-Pavlovic (2005), page 360.
 }
 \examples{

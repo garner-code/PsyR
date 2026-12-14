@@ -36,7 +36,7 @@ library(tidyverse)
 
 ## The Data
 
-The `fatigue` dataframe contains the results of a between-subjects experiment examining the impact of driver fatigue on driving errors, where a higher score is indicative of poorer performance. Participants were assigned to one of 4 levels of driver fatigue: Alert, Mild, Moderate, and Extreme.
+The `fatigue` dataframe contains the results of a between-subjects experiment examining the impact of driver fatigue on driving errors, where a higher score is indicative of poorer performance. Participants were randomly assigned to one of 4 levels of driver fatigue: Alert, Mild, Moderate, and Extreme.
 
 Let's load the data, then call the `head()` function to print the first 5 rows.
 

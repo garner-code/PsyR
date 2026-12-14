@@ -78,7 +78,7 @@
 "depression"
 #' kevin_within data - single-factor within-subjects
 #'
-#' The `kevin_within` dataframe contains data from a single-factor within-subjects experiment
+#' The `kevin_within` dataframe contains data from a fictional single-factor within-subjects experiment
 #' which assessed the impact of a new treatment on patient wellbeing.
 #' N = 5 participants were recruited, and their wellbeing was measured on
 #' 3 occasions: pre-treatment, post-treatment, and at a 6 month follow-up.
@@ -164,7 +164,7 @@
 #'
 #' A simulated data set containing the results of a between-subjects experiment
 #' examining the impact of driver fatigue on driving errors, where a higher
-#' score is indicative of poorer performance. Participants were assigned to one
+#' score is indicative of poorer performance. Participants were randomly assigned to one
 #' of 4 levels of driver fatigue: Alert, Mild, Moderate, and Extreme.
 #'
 #' @format ## `fatigue`
