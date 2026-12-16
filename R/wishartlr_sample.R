@@ -12,7 +12,8 @@
 #' @param return_samples Logical. Whether to include the simulated largest
 #' roots in the returned list. Default is `FALSE`.
 #' @param seed Integer or NULL. The random seed for reproducibility.
-#' Default is NULL.
+#' Default is NULL. When a seed is supplied, the caller's random number
+#' generator state is restored when the function exits.
 #'
 #' @return A list containing the following elements:
 #' \item{mu1}{The mean of the largest roots.}
@@ -35,7 +36,11 @@
 wishartlr_sample <- function(p, q, n_sim = 100000, return_samples = FALSE,
                              seed = NULL) {
 
-  if (!is.null(seed)) set.seed(seed)
+  if (!is.null(seed)) {
+    previous_seed <- .save_global_seed()
+    on.exit(.restore_global_seed(previous_seed), add = TRUE)
+    set.seed(seed)
+  }
 
   largest_roots <- numeric(n_sim)
 

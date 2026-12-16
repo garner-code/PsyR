@@ -19,7 +19,7 @@ A data frame with 132 rows and 5 columns:
 }
 }
 \source{
-<UNSW: Dr. Melanie Gleitzman>
+Dr. Melanie Gleitzman, UNSW Sydney.
 }
 \usage{
 experience

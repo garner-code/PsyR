@@ -26,8 +26,9 @@ knitr::opts_chunk$set(
 ```
 
 ```{r setup, message = FALSE, warning = FALSE}
-devtools::load_all()
-library(tidyverse)
+library(PsyR)
+library(dplyr)
+library(tidyr)
 ```
 
 ## Generate Roy's GCR

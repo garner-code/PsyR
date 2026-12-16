@@ -2,7 +2,7 @@
 % Please edit documentation in R/smr_crit.R
 \name{smr_crit}
 \alias{smr_crit}
-\title{Compute the critical value for the Studentized Maxmimum Root (SMR)
+\title{Compute the critical value for the Studentized Maximum Root (SMR)
 distribution}
 \usage{
 smr_crit(alpha, p, q, n, n_sim = 1e+05, seed = NULL)

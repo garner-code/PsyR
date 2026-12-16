@@ -9,7 +9,7 @@
 #' relative to competitors.
 #'
 #' Simultaneous confidence intervals controlling for FWER
-#' as per Bird (2002) p. 205. https://doi.org/10.1177/0013164402062002001
+#' as per Bird (2002) p. 205. \doi{10.1177/0013164402062002001}
 #'
 #' @param v_e a single numeric value that is the df residual
 #' @param n_k a single numeric value, total number of contrasts

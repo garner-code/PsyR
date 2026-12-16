@@ -18,7 +18,7 @@ A longform data frame with 360 rows and 4 columns:
 }
 }
 \source{
-<Bird (2004). Chapter 7. Analysis of Variance via Confidence Intervals>
+Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}, Chapter 7. Sage Publications.
 }
 \usage{
 social_anxiety

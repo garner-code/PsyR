@@ -32,7 +32,7 @@ alpha.
 }
 \details{
 For further details, see eq 8 from Bird (2002)
-DOI: https://doi.org/10.1177/0013164402062002001
+\doi{10.1177/0013164402062002001}
 }
 \examples{
 N = 16

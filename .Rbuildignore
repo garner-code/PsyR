@@ -19,3 +19,6 @@
 ^references\.bib$
 ^doc$
 ^Meta$
+^cran-comments\.md$
+^\.github$
+^CRAN-SUBMISSION$

@@ -20,7 +20,7 @@ a single value which is the degrees of freedom for that family
 Given a list of within or between factors, and an object of the afex_aov
 model class, this function will compute the degrees of freedom for that
 family For further details see p. 216-217 from Bird (2002),
-https://doi.org/10.1177/0013164402062002001.
+\doi{10.1177/0013164402062002001}.
 }
 \examples{
 data("spacing")

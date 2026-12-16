@@ -18,7 +18,7 @@ A data frame with 5 rows and 4 columns:
 }
 }
 \source{
-<Bird (2004) Analysis of Variance via Confidence Intervals>
+Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}. Sage Publications.
 }
 \usage{
 kevin_within

@@ -1,37 +1,29 @@
 # Internal helpers for the SMR reference distribution.
 
-.fit_smr_reference_distribution <- function(p, q, n, n_sim, seed) {
-    restore_seed <- !is.null(seed)
-    if (restore_seed) {
-        had_random_seed <- exists(
-            ".Random.seed",
-            envir = .GlobalEnv,
-            inherits = FALSE
-        )
-        if (had_random_seed) {
-            previous_random_seed <- get(
-                ".Random.seed",
-                envir = .GlobalEnv,
-                inherits = FALSE
-            )
-        }
-        on.exit({
-            if (had_random_seed) {
-                assign(
-                    ".Random.seed",
-                    previous_random_seed,
-                    envir = .GlobalEnv
-                )
-            } else if (exists(
-                ".Random.seed",
-                envir = .GlobalEnv,
-                inherits = FALSE
-            )) {
-                rm(".Random.seed", envir = .GlobalEnv)
-            }
-        }, add = TRUE)
+# Save the caller's RNG state so that a function which calls set.seed() can
+# put it back on exit and leave the user's random number stream untouched.
+.save_global_seed <- function() {
+    if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+        get(".Random.seed", envir = globalenv(), inherits = FALSE)
+    } else {
+        NULL
     }
+}
 
+.restore_global_seed <- function(previous_seed) {
+    if (is.null(previous_seed)) {
+        if (exists(".Random.seed", envir = globalenv(), inherits = FALSE)) {
+            rm(".Random.seed", envir = globalenv())
+        }
+    } else {
+        assign(".Random.seed", previous_seed, envir = globalenv())
+    }
+    invisible(NULL)
+}
+
+.fit_smr_reference_distribution <- function(p, q, n, n_sim, seed) {
+    # wishartlr_sample() saves and restores the caller's RNG state itself
+    # whenever a seed is supplied.
     moments <- wishartlr_sample(
         p = p,
         q = q,

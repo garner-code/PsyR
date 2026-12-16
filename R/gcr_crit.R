@@ -9,8 +9,8 @@
 #' used to compute confidence intervals for between x within ANOVA designs.
 #'
 #' For further info see:
-#' Bird (2002) https://doi.org/10.1177/0013164402062002001
-#' Bird & Hadzi-Pavlovic (1983) https://doi.org/10.1037/0033-2909.93.1.167
+#' Bird (2002) \doi{10.1177/0013164402062002001}
+#' Bird & Hadzi-Pavlovic (1983) \doi{10.1037/0033-2909.93.1.167}
 #' Pillai (1965) https://www.jstor.org/stable/2333693
 #'
 #' @param alpha alpha/type 1 error rate - e.g. .05

@@ -5,10 +5,10 @@
 #' matrix, given s, m, n, and theta.
 #'
 #' See Chiani et al (2016) for in relation to GCR:
-#' http://dx.doi.org/10.1016/j.jmva.2015.10.007
+#' \doi{10.1016/j.jmva.2015.10.007}
 #'
 #' and See Bird (2002) for definitions of s, m, & n
-#' https://doi.org/10.1177/0013164402062002001
+#' \doi{10.1177/0013164402062002001}
 #'
 #' @param s min(v_b, v_w) where v_b = df between, and v_w = df within (Bird,
 #' 2002, p. 217)

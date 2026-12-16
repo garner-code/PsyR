@@ -8,7 +8,15 @@
 \description{
 \if{html}{\figure{logo.png}{options: style='float: right' alt='logo' width='120'}}
 
-PsyR utilises procedures described by Bird (2002) to compute simultaneous confidence intervals for planned and post-hoc contrasts from ANOVA models. Simultaneous confidence intervals give a researcher greater insight into the magnitude of an effect captured by a contrast. This can allow for more nuanced interpretation of results with respect to directionality and effect size.
+Computes simultaneous confidence intervals for planned and post-hoc contrasts in analysis of variance (ANOVA) models with between-subjects, within-subjects and mixed designs, following the procedures described by Bird (2002) \doi{10.1177/0013164402062002001}. Models are fitted with 'afex' and contrasts are specified with 'emmeans'. Supported procedures include individual and Bonferroni t intervals, post-hoc intervals based on the F distribution and on Roy's greatest characteristic root, and the studentized maximum root procedure of Bird and Hadzi-Pavlovic (2005) \doi{10.1111/j.1467-9280.2005.01587.x}. Intervals can also be reported in standardized units, including the noncentral t intervals of Algina and Keselman (2003) \doi{10.1177/0013164403256358}. The package re-implements in R the analyses of the 'Psy' program developed at the University of New South Wales.
+}
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/garner-code/PsyR}
+  \item Report bugs at \url{https://github.com/garner-code/PsyR/issues}
+}
+
 }
 \author{
 \strong{Maintainer}: Kelly Garner \email{kelly.grace.garner@unsw.edu.au} (\href{https://orcid.org/0000-0002-0690-6941}{ORCID})

@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use PsyR to conduct a Post-Hoc Analysis of Variance with Simultaneous Confidence Intervals (SCIs) in a mixed between- x within-subjects design, as in chapter 7 of @bird2004. Specifically, PsyR will be used to construct SCIs which allow a researcher to bettter understand the directionality and magnitude of an effect captured by a given contrast.
+A vignette to demonstrate how to use PsyR to conduct a Post-Hoc Analysis of Variance with Simultaneous Confidence Intervals (SCIs) in a mixed between- x within-subjects design, as in chapter 7 of @bird2004. Specifically, PsyR will be used to construct SCIs which allow a researcher to better understand the directionality and magnitude of an effect captured by a given contrast.
 
 The method demonstrated in this vignette defines and analyses 3 families. In doing so, contrast F criticals and critical constants are defined according to their family's critical value, ensuring that the Family Wise Error Rate (FWER) is controlled at ⍺. The families are as follows:
 
@@ -40,8 +40,10 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-devtools::load_all()
-library(tidyverse)
+library(PsyR)
+library(dplyr)
+library(forcats)
+library(ggplot2)
 ```
 
 ## The Data
@@ -115,7 +117,7 @@ aov_out <- aov_ez(
 
 Let's now define and store our between-subjects main effects contrasts. As this is a post-hoc analysis, these contrasts can be informed by the observed pattern of sample means. Create the `btwn_contrasts` object, calling `base::list()` to define our between-subjects main effects contrasts, which compare the following:
 
-- "Ts - C" ➞ The difference between social anxiety scores in participants who were administered the minimum contact control condition versus the average of social anxiety scores in participants who were adminstered either of the two treatment conditions.
+- "Ts - C" ➞ The difference between social anxiety scores in participants who were administered the minimum contact control condition versus the average of social anxiety scores in participants who were administered either of the two treatment conditions.
 
 - "NT - ST" ➞ The difference between participants' social anxiety scores in when given the New versus Standard treatment.
 

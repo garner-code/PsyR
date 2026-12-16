@@ -3,7 +3,7 @@
 #' Computes the critical constant for use in calculating post-hoc simultaneous
 #' confidence intervals for between groups contrast effects. For further
 #' details see equation 7 (p. 217) from Bird (2002),
-#' https://doi.org/10.1177/0013164402062002001.
+#' \doi{10.1177/0013164402062002001}.
 #'
 #' @param v_b a single numeric value - df between
 #' @param v_e a single numeric value - df residual

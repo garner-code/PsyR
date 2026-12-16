@@ -29,7 +29,7 @@ error rate at the defined alpha, for each contrast in the set.
 WARNING: if you are using this method for more than one contrast
 then your family-wise error rate will be greater than alpha
 
-See Bird (2002) https://doi.org/10.1177/0013164402062002001 p. 205.
+See Bird (2002) \doi{10.1177/0013164402062002001} p. 205.
 }
 \examples{
 N = 16 # total sample size
