@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-A vignette to demonstrate how to conduct either a planned, post-hoc, or per contrast error-rate (PCER) analysis of simple effects contrasts in a J x K design. Here, we will use PsyR to generate Simultaneous Confidence Intervals (SCIs) pertaining to each defined contrast, from which one can better understand the directionality and magnitude of the effect captured by a contrast.
+The following is a vignette to demonstrate how to conduct either a planned, post-hoc, or per contrast error-rate (PCER) analysis of simple effects contrasts in a J x K design. Here, we will use PsyR to generate Simultaneous Confidence Intervals (SCIs) pertaining to each defined contrast, from which one can better understand the directionality and magnitude of the effect captured by a contrast.
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, loadpackages, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-devtools::load_all()
+library(PsyR)
 library(tidyverse)
 ```
 
@@ -230,7 +230,7 @@ To run our planned analysis, let's do the following. First, create the object `a
 
 Next, create `alphas` and store within it a list of $m$ length, where $m$ = 2 = the number of families in our analysis. Here, ⍺ will be set at $m · ⍺ = 2 · .05 = .1$.
 
-Next, we will call `psyci()` and input the following.
+Next, we will call `PsyR::psyci()` and input the following.
 
 - The model is set as the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -242,7 +242,7 @@ Next, we will call `psyci()` and input the following.
 
 - Finally, set independent as `FALSE`. Independent is by default set at `TRUE`, indicating that the correction set in "method" should be applied to each family individually. As we are running a simple effects analysis where we have defined a Factor A family, we need independent to be `FALSE` to appropriately control the type I error rate at the set PFER (.1).
 
-Note that PsyR infers the family and participating factors for every original `emmgrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR infers the family and participating factors for every original `emmgrid`, and as such there is no need to specify these features in the `PsyR::psyci()` function call.
 
 ```{r, get_cis_bf}
 all_fx <- c(exp_fx, Ab_fx, interaction_fx)
@@ -349,7 +349,7 @@ therapy_fx  |>
   flextable::width(j = 1, width = 3, unit = "cm")
 ```
 
-Finally, let's use PsyR to generate SCIs for each of our contrasts. To do so, we must first create `stndrd_fx` which will contain a list of our main effects for factor A and B as well as their interactions. Next, call `psyci()`, setting the following:
+Finally, let's use PsyR to generate SCIs for each of our contrasts. To do so, we must first create `stndrd_fx` which will contain a list of our main effects for factor A and B as well as their interactions. Next, call `PsyR::psyci()`, setting the following:
 
 - The model is set as the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 

@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to help understand how to use PsyR to construct Simultaneous Confidence Intervals (SCIs) commensurate with a Post-Hoc Analysis of Variance in a single factor within-subjects design [@bird2004]. Here, a multivariate approach will be adopted. By constructing SCIs, a researcher can gain insight into the magnitude and directionality of an effect captured by contrast.
+The following is a vignette to help understand how to use PsyR to construct Simultaneous Confidence Intervals (SCIs) commensurate with a Post-Hoc Analysis of Variance in a single factor within-subjects design [@bird2004]. Here, a multivariate approach will be adopted. By constructing SCIs, a researcher can gain insight into the magnitude and directionality of an effect captured by contrast.
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -31,7 +31,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-devtools::load_all()
+library(PsyR)
 library(tidyverse)
 ```
 
@@ -93,7 +93,7 @@ aov_out <- aov_ez(
 )
 ```
 
-In this case, the overall test suggests that no contrasts may be defined which capture significant effects (as *p* < .05). However, for the purposes of demonstration, we will continue towards constructing SCIs.
+In this case, the overall test suggests that no contrasts may be defined which capture significant effects (as $p$ < .05). However, for the purposes of demonstration, we will continue towards constructing SCIs.
 
 To construct our SCIs, we will need to generate and store mean wellbeing scores at each level of the within-subjects factor. To do so, create the `emms` object, and store within it the output from `emmeans::emmeans()`, placing `aov_out` in the "Model" argument and the `Session` column in the "Specs" argument.
 
@@ -145,7 +145,7 @@ cont_res |>
   flextable::flextable()
 ```
 
-With this output stored, we may now use PsyR to generate SCIs and commensurate *p* values. To do so create the `output` object, and store within it the results of a `psyci()` call. Within the function, we will specify the following:
+With this output stored, we may now use PsyR to generate SCIs and commensurate $p$ values. To do so create the `output` object, and store within it the results of a `PsyR::psyci()` call. Within the function, we will specify the following:
 
 - The model is the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -153,7 +153,7 @@ With this output stored, we may now use PsyR to generate SCIs and commensurate *
 
 - The method is set as `"ph"`, creating confidence intervals (estimate ± SE · cc) using a post-hoc method [@bird2004].
 
-Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `PsyR::psyci()` function call.
 
 ```{r, scis}
 output <- psyci(

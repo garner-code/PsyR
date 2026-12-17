@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to help understand how to use PsyR to conduct a post-hoc analysis of single-factor between-subjects data. To do so, we will conduct an ANOVA-F Simultaneous Test Procedure (STP) using a Scheffé method. We will then use PsyR to generate Simultaneous Confidence Intervals (SCIs) for each of our contrasts of interest, as outlined in @bird2004. 
+The following is a vignette to help understand how to use PsyR to conduct a post-hoc analysis of single-factor between-subjects data. To do so, we will conduct an ANOVA-F Simultaneous Test Procedure (STP) using a Scheffé method. We will then use PsyR to generate Simultaneous Confidence Intervals (SCIs) for each of our contrasts of interest, as outlined in @bird2004. 
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -30,7 +30,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r, loadpackages, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-devtools::load_all()
+library(PsyR)
 library(tidyverse)
 ```
 
@@ -97,7 +97,7 @@ aov_out |>
   flextable::flextable()
 ```
 
-Having established that our overall ANOVA-F test is significant (as *p* < .05, indicating that F \> F~c~), it is valid and worthwhile to continue with our analysis. Thus, let's generate and store group means for each level of the driver fatigue factor. To do so, create `emms` and call `emmeans::emmeans()`. Place `aov_out` in the "Object" argument and the independent variable `Group` in the "Specs" argument. Note that the displayed output, both here and throughout the remainder of this vignette, will be curated such that only correct and relevant output is shown.
+Having established that our overall ANOVA-F test is significant (as $p$ < .05, indicating that F \> F~c~), it is valid and worthwhile to continue with our analysis. Thus, let's generate and store group means for each level of the driver fatigue factor. To do so, create `emms` and call `emmeans::emmeans()`. Place `aov_out` in the "Object" argument and the independent variable `Group` in the "Specs" argument. Note that the displayed output, both here and throughout the remainder of this vignette, will be curated such that only correct and relevant output is shown.
 
 ```{r, emms, message = FALSE, warning = FALSE}
 emms <- emmeans(
@@ -150,7 +150,7 @@ btwn_fx |>
   flextable::width(j = 1, width = 4, unit = "cm")
 ```
 
-We may now use PsyR to generate SCIs and *p*-values for each of our contrast estimates. The creation of SCIs allows a researcher to not only understand whether a contrast has yielded a significant effect, but also to understand the directionality and magnitude of that effect. To generate SCIs with PsyR, let's use the `psyci()` function and specify the following:
+We may now use PsyR to generate SCIs and $p$ values for each of our contrast estimates. The creation of SCIs allows a researcher to not only understand whether a contrast has yielded a significant effect, but also to understand the directionality and magnitude of that effect. To generate SCIs with PsyR, let's use the `PsyR::psyci()` function and specify the following:
 
 - The model is the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -159,9 +159,9 @@ We may now use PsyR to generate SCIs and *p*-values for each of our contrast est
 - The method is set as "ph", creating confidence intervals (estimate ± SE · cc) using a post-hoc method [@bird2002].
 
 - legacy_summary is set as "TRUE". While setting this argument to TRUE is not necessary for the analysis to run, it can be useful when trying to understand how PsyR calculates statistical output.
-Setting this argument to "TRUE" will output a summary table containing each contrasts' sum of squares, degrees of freedom, mean squares error, F statistic, relevant F~c~, and adjusted *p* value. 
+Setting this argument to "TRUE" will output a summary table containing each contrasts' sum of squares, degrees of freedom, mean squares error, F statistic, relevant F~c~, and adjusted $p$ value. 
 
-Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `PsyR::psyci()` function call.
 
 ```{r, psyci}
 contrasts_w_cis <- psyci(
