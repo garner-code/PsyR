@@ -39,7 +39,7 @@ The development version may contain bugs. Installation requires internet access 
 
 ## Cheat Sheet
 
-[Download the PsyR cheat sheet](inst/doc/psyr-cheatsheet.pdf).
+[Download the PsyR cheat sheet here](inst/doc/psyr-cheatsheet.pdf)
 
 ## Classic Workflow
 
