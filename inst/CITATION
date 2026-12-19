@@ -1,16 +1,11 @@
+# Authors and version come from DESCRIPTION, so this entry can't drift from it.
+authors <- eval(parse(text = meta$`Authors@R`))
+authors <- authors[vapply(unclass(authors), function(p) "aut" %in% p$role, logical(1))]
+
 bibentry(
   bibtype = "Manual",
   title = "PsyR: Confidence Intervals for ANOVA Contrasts",
-  author = c(
-    person("Kelly", "Garner", email = "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre")),
-    person("Sadie", "Lane", role = "aut"),
-    person("Melanie", "Gleitzman", role = "aut"),
-    person("Christopher", "Nolan", role = "aut"),
-    person("Marios", "Panayi", role = "aut"),
-    person("Jonathan", "Rittmo", role = "aut"),
-    person("Thomas", "Maullin-Sapey", role = "aut"),
-    person("Kevin", "Bird", role = "aut")
-  ),
+  author = authors,
   year = format(Sys.Date(), "%Y"),
   note = paste("R package version", meta$Version),
   url = "https://psyr-project.github.io/PsyR/"
