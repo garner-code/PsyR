@@ -1,5 +1,7 @@
 #' Convert the critical constant for the SMR test into a critical constant for the
-#' computation of confidence intervals. This takes the square root of the SMR parameter
+#' computation of confidence intervals.
+#'
+#' This takes the square root of the SMR parameter
 #' output by smr_crit, as per Bird & Hadzi-Pavlovic (2005), page 360.
 #'
 #' @param alpha Numeric. The significance level (e.g., 0.05 for a 95%

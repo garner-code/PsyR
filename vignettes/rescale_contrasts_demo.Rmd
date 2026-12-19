@@ -8,13 +8,11 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of coefficients within each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct appropriate Simultaneous Confidence Intervals (SCIs).
+The following is a vignette to demonstrate how to use `PsyR::rescale_contrasts()` to scale contrasts into either mean difference, integer, or three-factor product interaction scaling. A contrast compares two groups using weighted vector coefficients, where the sum of coefficients must be 0. Scaling a contrast changes the overall weight of the vector coefficients while maintaining the relative weight of coefficients across the vector. For example, `(.5, .5, -1)` and `(1, 1, -2)` contain differently weighted coefficients, but the relative weighting of coefficients within each of the contrasts is the same. Scaling a contrast correctly is important so as to produce sample estimates ($\widehat{\psi}$) and sample standard errors (SEs) of appropriate magnitude, and consequently to construct appropriate Simultaneous Confidence Intervals (SCIs).
 
 - A contrast in **mean difference scaling** requires that all positive coefficients sum to 1 and that all negative coefficients sum to -1. This is used when comparing between two subsets of averaged means.
 
 - A contrast in **integer scaling** (sometimes referred to as interaction scaling) is one in which the smallest absolute value of a coefficient is 1. Integer scaling is appropriate when assessing two factor interactions.
-
-- A contrast in **three-factor product interaction scaling** is one in which...
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -38,7 +36,7 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 ```{r setup, message = FALSE, warning = FALSE}
 library(afex)
 library(emmeans)
-devtools::load_all()
+library(PsyR)
 library(tidyverse)
 ```
 
@@ -439,8 +437,8 @@ Such that the resulting product interaction contrast was as follows:
 
 ```{r, drug_int}
 drug_int <- list(
-  "drug_int" = c(0.5, 0.5, -1, -0.25, -0.25, 0.5, -1, 0.5, 0.5, 
-                 -0.5, -0.5, 1, 0.25, 0.25, -0.5, 1, -0.5, -0.5)
+  "drug_int" = c(0.5, -0.25, -0.25, 0.5, -0.25, -0.25, -1, 0.5, 0.5, -0.5, 
+                 0.25, 0.25, -0.5, 0.25, 0.25, 1, -0.5, -0.5)
 )
 ```
 
@@ -455,34 +453,6 @@ drug_scaled <- rescale_contrasts(
 
 names(drug_scaled)[names(drug_scaled) == "drug_int"] <- "drug_scaled"
 drug_scaled
-```
-
-Again, and as a result of how $\widehat{\psi}$ and $\text{SE}(\widehat{\psi})$ are calculated, the scaling of our contrasts will result in SCIs of different magnitudes.
-
-```{r, compare_scis, warning = FALSE}
-drug_int_fx <- contrast(
-  object = drug_emms,
-  method = drug_int
-)
-
-drug_scaled_fx <- contrast(
-  object = drug_emms,
-  method = drug_scaled
-)
-
-drug_scis <- psyci(
-  model = aov_drug, 
-  contrast_tables = c(drug_int_fx, drug_scaled_fx),
-  method = "bf"
-)
-```
-
-```{r, compare_scis_hidden, echo = FALSE}
-drug_scis |> 
-  unclass() |> 
-  bind_rows() |> 
-  select(contrast, estimate, SE, lower, upper) |> 
-  flextable::flextable()
 ```
 
 ------------------------------------------------------------------------
