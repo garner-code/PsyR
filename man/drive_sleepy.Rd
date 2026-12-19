@@ -19,7 +19,7 @@ A data frame with 100 rows and 5 columns:
 }
 }
 \source{
-<Bird, K. (2004). Chapter 4. Analysis of Variance via Confidence Intervals. Sage Publications.>
+Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}, Chapter 4. Sage Publications.
 }
 \usage{
 drive_sleepy

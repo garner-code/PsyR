@@ -32,7 +32,7 @@
 #'   \item{SubjID}{Subject ID}
 #'   ...
 #' }
-#' @source <UNSW: Dr. Melanie Gleitzman>
+#' @source Dr. Melanie Gleitzman, UNSW Sydney.
 "experience"
 #' Priming lexical decision task data - (3 x 3)
 #'
@@ -74,7 +74,7 @@
 #'   \item{Subject}{Subject number}
 #'   ...
 #' }
-#' @source <UNSW: Melanie Gleitzman>
+#' @source Dr. Melanie Gleitzman, UNSW Sydney.
 "depression"
 #' kevin_within data - single-factor within-subjects
 #'
@@ -92,7 +92,7 @@
 #'   \item{FU}{Wellbeing score at 6 month follow-up (FU)}
 #'   ...
 #' }
-#' @source <Bird (2004) Analysis of Variance via Confidence Intervals>
+#' @source Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}. Sage Publications.
 "kevin_within"
 #' social_anxiety data - 3 x (4)
 #'
@@ -114,7 +114,7 @@
 #'   \item{Score}{Score on Social Anxiety Measure, lower = less social anxiety}
 #'   ...
 #' }
-#' @source <Bird (2004). Chapter 7. Analysis of Variance via Confidence Intervals>
+#' @source Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}, Chapter 7. Sage Publications.
 "social_anxiety"
 #' Drive sleepy data - 2 x 2
 #'
@@ -136,7 +136,7 @@
 #'   \item{nvh}{noise, vibration, harshness condition: high vs low}
 #'   ...
 #' }
-#' @source <Bird, K. (2004). Chapter 4. Analysis of Variance via Confidence Intervals. Sage Publications.>
+#' @source Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}, Chapter 4. Sage Publications.
 "drive_sleepy"
 #' Distraction data - (3 x 3)
 #'

@@ -30,7 +30,7 @@ relative to competitors.
 }
 \details{
 Simultaneous confidence intervals controlling for FWER
-as per Bird (2002) p. 205. https://doi.org/10.1177/0013164402062002001
+as per Bird (2002) p. 205. \doi{10.1177/0013164402062002001}
 }
 \examples{
 N = 16 # total sample size

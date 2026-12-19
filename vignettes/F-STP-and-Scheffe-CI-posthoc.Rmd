@@ -31,7 +31,8 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 library(afex)
 library(emmeans)
 library(PsyR)
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
 ```
 
 ## The Data

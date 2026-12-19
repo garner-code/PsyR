@@ -89,14 +89,14 @@ use the same \code{alpha}. Other methods currently reject this argument.}
 \item{nu1}{\itemize{
 \item if independent is set to FALSE, and method = "ph", then supply nu1 (df1) that
 is used to adjust the critical constant to control for type 1 error (see eqs 7, 8, 9 of
-Bird (2002) https://doi.org/10.1177/0013164402062002001). default = NA
+Bird (2002) \doi{10.1177/0013164402062002001}). default = NA
 }}
 
 \item{smr_params}{\itemize{
 \item a list of parameters required for the smr method.
 This should contain the following fields: p, q, n_sim (optional, default = 100000),
-and seed (optional, default = NULL). See Bird & Hazli-Pavlovic (2005)
-https://doi.org/10.1111/j.1467-9280.2005.01587.x Table 2, for the definition of p and q,
+and seed (optional, default = NULL). See Bird & Hadzi-Pavlovic (2005)
+\doi{10.1111/j.1467-9280.2005.01587.x} Table 2, for the definition of p and q,
 and the documentation for the smr method (?smr_crit) for further details on n_sim and seed.
 default = NULL
 }}
@@ -177,15 +177,15 @@ scaled confidence-interval tables.
 This function computes confidence intervals for contrasts testing effects
 from ANOVA models. The method used to compute the confidence intervals
 is selected by the user (see below). The methods are described in Bird
-(2002) (see below) https://doi.org/10.1177/0013164402062002001
+(2002) (see below) \doi{10.1177/0013164402062002001}
 }
 \section{METHODS}{
-ind - individual t ci's - A set of individual 100(1 - α)\% confidence
+ind - individual t ci's - A set of individual 100(1 - alpha)\% confidence
 intervals on planned contrasts controls the noncoverage error rate at
-α for each contrast in the set, thereby producing a familywise error
-rate which is greater than α (see Bird, 2002, bottom of page 204).
+alpha for each contrast in the set, thereby producing a familywise error
+rate which is greater than alpha (see Bird, 2002, bottom of page 204).
 
-bf - bonferonni t ci's - only valid if contrasts are defined independently
+bf - Bonferroni t ci's - only valid if contrasts are defined independently
 of the data. Controls the familywise non-coverage error rate at alpha, given
 distributional assumptions are met. (see Bird, 2002, pg. 205)
 

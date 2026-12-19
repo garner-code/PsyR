@@ -21,7 +21,7 @@ the confidence intervals for the contrast
 \details{
 Bird (2002) Confidence intervals for effect sizes in analysis of variance.
 Educational and Psychological Measurement, 62(2).
-https://doi.org/10.1177/00131644020620020
+\doi{10.1177/0013164402062002001}
 }
 \examples{
 x <- 2.5

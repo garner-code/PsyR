@@ -6,7 +6,7 @@
 #' alpha.
 #'
 #' For further details, see eq 8 from Bird (2002)
-#' DOI: https://doi.org/10.1177/0013164402062002001
+#' \doi{10.1177/0013164402062002001}
 #'
 #' @param v_w single numeric value - within subjects df: e.g. for a
 #' single within subjects factor with 3 levels, v_w = 3-1, for a 2 x 2

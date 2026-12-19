@@ -32,7 +32,9 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 library(afex)
 library(emmeans)
 library(PsyR)
-library(tidyverse)
+library(dplyr)
+library(forcats)
+library(ggplot2)
 ```
 
 ## The Data
@@ -270,7 +272,7 @@ flextable::flextable(display_ind) |>
 
 ## The Interpretation
 
-By using PsyR to generate SCIs, one can understand the effect captured by a contrast with respect to the magnitude and directionality of the effect. For example, and with reference to the output generated when controlling the FWER with a Bonferonni adjustment, an interpretation of the interaction contrasts may look as follows.
+By using PsyR to generate SCIs, one can understand the effect captured by a contrast with respect to the magnitude and directionality of the effect. For example, and with reference to the output generated when controlling the FWER with a Bonferroni adjustment, an interpretation of the interaction contrasts may look as follows.
 
 - Exposure to some level of visual distraction (dissimilar or similar) as compared to no visual distraction resulted in between 1.55 and 7.45 fewer trial completions when in the high auditory distraction condition as compared to the average of the medium or low auditory distraction conditions. However, there was not a significant difference between the low and medium auditory distraction conditions (-7.10, 1.10).
 

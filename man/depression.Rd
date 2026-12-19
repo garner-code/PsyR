@@ -19,7 +19,7 @@ A data frame with 45 rows and 5 columns:
 }
 }
 \source{
-<UNSW: Melanie Gleitzman>
+Dr. Melanie Gleitzman, UNSW Sydney.
 }
 \usage{
 depression

@@ -40,9 +40,9 @@ The CC for an individual planned contrast can be calculated from the central $t$
 cc_ind_t(v_e = v_e)
 ```
 
-#### Bonferonni corrected $t$
+#### Bonferroni corrected $t$
 
-The CC for a contrast within a planned analysis may be calculated using the Bonferonni corrected t formula $t_{⍺/2k;v_{\small_{E}}}$, where $k$ = the number of planned contrasts and $v_{\small_{E}}$ = the degrees of freedom error. In the current example, we will assume there are 2 planned contrasts, and assign $k$ as such. Note that if $k < v_{\small{B}}$, this procedure will always produce narrower CCs than a Scheffé approach.
+The CC for a contrast within a planned analysis may be calculated using the Bonferroni corrected t formula $t_{⍺/2k;v_{\small_{E}}}$, where $k$ = the number of planned contrasts and $v_{\small_{E}}$ = the degrees of freedom error. In the current example, we will assume there are 2 planned contrasts, and assign $k$ as such. Note that if $k < v_{\small{B}}$, this procedure will always produce narrower CCs than a Scheffé approach.
 
 ```{r bonf t, message = FALSE, eval = FALSE}
 n_k <- 2

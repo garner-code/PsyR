@@ -1,4 +1,4 @@
-#' Compute the critical value for the Studentized Maxmimum Root (SMR)
+#' Compute the critical value for the Studentized Maximum Root (SMR)
 #' distribution
 #'
 #' The `smr_crit` function calculates the critical value for a

@@ -29,3 +29,5 @@ PSY-source_no-touchy/
 *.md
 /doc/
 /Meta/
+!NEWS.md
+!cran-comments.md

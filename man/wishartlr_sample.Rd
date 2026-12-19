@@ -18,7 +18,8 @@ wishartlr_sample(p, q, n_sim = 1e+05, return_samples = FALSE, seed = NULL)
 roots in the returned list. Default is \code{FALSE}.}
 
 \item{seed}{Integer or NULL. The random seed for reproducibility.
-Default is NULL.}
+Default is NULL. When a seed is supplied, the caller's random number
+generator state is restored when the function exits.}
 }
 \value{
 A list containing the following elements:

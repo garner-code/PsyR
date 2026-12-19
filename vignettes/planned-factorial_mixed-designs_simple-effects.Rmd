@@ -31,7 +31,9 @@ To use PsyR to calculate confidence intervals for contrast effects, we will util
 library(afex)
 library(emmeans)
 library(PsyR)
-library(tidyverse)
+library(dplyr)
+library(forcats)
+library(ggplot2)
 ```
 
 ## The Data
@@ -308,7 +310,7 @@ Next, we will call `PsyR::psyci()` and input the following.
 
 - The contrast_tables argument is set as the previously made `all_fx` list.
 
-- The method is set as "bf" to indicate a Bonferonni adjustment should be enacted.
+- The method is set as "bf" to indicate a Bonferroni adjustment should be enacted.
 
 - alpha is set at `alphas`, indicating the desired type I error rate should be set per family at .15 (as has been previously established).
 

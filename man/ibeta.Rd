@@ -23,7 +23,7 @@ that is expected under the null hypothesis.
 }
 \details{
 See Chiani et al (2016) for in relation to GCR:
-http://dx.doi.org/10.1016/j.jmva.2015.10.007
+\doi{10.1016/j.jmva.2015.10.007}
 
 And Boik & Robinson-Cox (1998) https://www.jstatsoft.org/article/view/v003i01
 for more info on the incomplete beta function.

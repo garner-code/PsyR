@@ -11,7 +11,7 @@
 #' WARNING: if you are using this method for more than one contrast
 #' then your family-wise error rate will be greater than alpha
 #'
-#' See Bird (2002) https://doi.org/10.1177/0013164402062002001 p. 205.
+#' See Bird (2002) \doi{10.1177/0013164402062002001} p. 205.
 #'
 #' @param v_e single value - residual degrees of freedom from the ANOVA model
 #' @param alpha single value - alpha rate (acceptable rate of type 1 error).
