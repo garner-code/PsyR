@@ -93,9 +93,8 @@ For an in depth tutorial of how to use PsyR, see *Simultaneous
 Confidence Intervals for Coherent Hypothesis Testing in Between–Within
 Factorial Designs: A Tutorial Using the R Package PsyR* (forthcoming).
 For code examples of how to conduct various types of analyses using
-PsyR, see the
-[articles](https://psyr-project.github.io/PsyR/articles/) on the package
-website.
+PsyR, see the [articles](https://psyr-project.github.io/PsyR/articles/)
+on the package website.
 
 ## Getting Help
 
