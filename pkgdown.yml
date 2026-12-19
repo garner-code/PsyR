@@ -1,0 +1,20 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  between_subjects_2x2_factorial-w-simple: between_subjects_2x2_factorial-w-simple.html
+  F-STP-and-Scheffe-CI-posthoc: F-STP-and-Scheffe-CI-posthoc.html
+  GCR-probability-calculator: GCR-probability-calculator.html
+  J-K-Design_Analysis-allowing-for-inferences-on-simple-effect-contrasts: J-K-Design_Analysis-allowing-for-inferences-on-simple-effect-contrasts.html
+  manual-calc_crit-values: manual-calc_crit-values.html
+  planned-contrast_A-B-within-subjects-design: planned-contrast_A-B-within-subjects-design.html
+  planned-contrasts_between-within: planned-contrasts_between-within.html
+  planned-contrasts_within-subjects: planned-contrasts_within-subjects.html
+  planned-factorial_mixed-designs_simple-effects: planned-factorial_mixed-designs_simple-effects.html
+  post-hoc_mixed-design: post-hoc_mixed-design.html
+  post-hoc_within-subjects: post-hoc_within-subjects.html
+  rescale_contrasts_demo: rescale_contrasts_demo.html
+last_built: 2026-12-19T02:23Z
+urls:
+  reference: https://psyr-project.github.io/PsyR/reference
+  article: https://psyr-project.github.io/PsyR/articles

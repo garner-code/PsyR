@@ -1,0 +1,260 @@
+# PsyR
+
+PsyR utilises procedures described by Bird (2002) to compute
+simultaneous confidence intervals for planned and post-hoc contrasts
+from ANOVA models. Simultaneous confidence intervals give a researcher
+greater insight into the magnitude of an effect captured by a contrast.
+This can allow for more nuanced interpretation of results with respect
+to directionality and effect size.
+
+## Installation
+
+PsyR is not yet available on CRAN. Install the development version from
+[GitHub](https://github.com/psyr-project/PsyR):
+
+``` r
+
+install.packages("pak") # Run once to install the installer.
+pak::pak("psyr-project/PsyR")
+```
+
+Alternatively, use `remotes::install_github("psyr-project/PsyR")`.
+PsyR’s required R package dependencies are installed automatically,
+although some dependencies may require system libraries or build tools
+when installed from source. Installing from GitHub does not build the
+vignettes; the tutorials are available on the [package
+website](https://psyr-project.github.io/PsyR/).
+
+`install.packages("PsyR")` will work with CRAN only after a release has
+been submitted, accepted, and made available on CRAN and its mirrors.
+
+## Cheat Sheet
+
+[Download the PsyR cheat sheet
+here](https://psyr-project.github.io/PsyR/inst/doc/psyr-cheatsheet.pdf)
+
+## Classic Workflow
+
+An average workflow will go as follows:
+
+- Load data, tidy into longform.
+
+- Use [`afex::aov_ez()`](https://rdrr.io/pkg/afex/man/aov_car.html) to
+  generate an ANOVA model.
+
+- Use
+  [`emmeans::emmeans()`](https://rvlenth.github.io/emmeans/reference/emmeans.html)
+  to obtain estimated marginal means.
+
+- Specify user-defined contrast coefficients and use
+  [`PsyR::rescale_contrasts()`](https://psyr-project.github.io/PsyR/reference/rescale_contrasts.md)
+  to scale them as mean-difference contrasts
+  (`mode = "mean_difference"`) or interaction contrasts
+  (`mode = "interaction"`, with the appropriate `interaction_order`).
+  Match the coefficient order to the estimated marginal means. When
+  crossing mean-difference components with
+  [`emmeans::contrast()`](https://rvlenth.github.io/emmeans/reference/contrast.html),
+  their products already have the appropriate interaction scaling.
+
+- Use
+  [`emmeans::contrast()`](https://rvlenth.github.io/emmeans/reference/contrast.html)
+  to generate statistical output pertaining to each contrast.
+
+- Use
+  [`psyci()`](https://psyr-project.github.io/PsyR/reference/psyci.md) to
+  generate simultaneous confidence intervals.
+
+## Citation
+
+PsyR takes time and effort to create and maintain. If you use PsyR to
+analyse your data, please cite it as follows:
+
+``` r
+
+citation("PsyR")
+#> To cite package 'PsyR' in publications use:
+#> 
+#>   Garner K (2026). _PsyR: Confidence Intervals for ANOVA Contrasts_. R
+#>   package version 0.0.0.9000, commit
+#>   3bb468265ed4c98ed304e1ff69873c52bb013d8b,
+#>   <https://psyr-project.github.io/PsyR/>.
+#> 
+#> A BibTeX entry for LaTeX users is
+#> 
+#>   @Manual{,
+#>     title = {PsyR: Confidence Intervals for ANOVA Contrasts},
+#>     author = {Kelly Garner},
+#>     year = {2026},
+#>     note = {R package version 0.0.0.9000, commit 3bb468265ed4c98ed304e1ff69873c52bb013d8b},
+#>     url = {https://psyr-project.github.io/PsyR/},
+#>   }
+```
+
+## Tutorials
+
+For an in depth tutorial of how to use PsyR, see *Simultaneous
+Confidence Intervals for Coherent Hypothesis Testing in Between–Within
+Factorial Designs: A Tutorial Using the R Package PsyR* (forthcoming).
+For code examples of how to conduct various types of analyses using
+PsyR, see the [articles](https://psyr-project.github.io/PsyR/articles/)
+on the package website.
+
+## Getting Help
+
+To report a bug, create an issue on
+[GitHub](https://github.com/psyr-project/PsyR/issues).
+
+------------------------------------------------------------------------
+
+![](./reference/figures/logo.png)
+
+------------------------------------------------------------------------
+
+Bird, Kevin D. 2002. “Confidence Intervals for Effect Sizes in Analysis
+of Variance.” *Educational and Psychological Measurement* 62 (2):
+197–226. <https://doi.org/10.1177/0013164402062002001>.
+
+# Package index
+
+## Main workflow
+
+Rescale contrasts and compute simultaneous confidence intervals.
+
+- [`psyci()`](https://psyr-project.github.io/PsyR/reference/psyci.md) :
+  Calculate confidence intervals for contrasts of interest from ANOVA
+  models
+- [`rescale_contrasts()`](https://psyr-project.github.io/PsyR/reference/rescale_contrasts.md)
+  : Rescale contrast coefficients using Psy conventions
+- [`get_cis()`](https://psyr-project.github.io/PsyR/reference/get_cis.md)
+  : Calculate CIs for a contrast table (emmeans object) given a critical
+  constant
+- [`compute_contrast_ci()`](https://psyr-project.github.io/PsyR/reference/compute_contrast_ci.md)
+  : Compute the range over which the average effect would likely vary
+- [`compute_contrast_p_value()`](https://psyr-project.github.io/PsyR/reference/compute_contrast_p_value.md)
+  : Compute a PsyR-compatible p-value for an ANOVA contrast
+- [`algina_keselman_ci()`](https://psyr-project.github.io/PsyR/reference/algina_keselman_ci.md)
+  : Algina-Keselman confidence intervals for standardized effects
+- [`print(`*`<psyr_ci>`*`)`](https://psyr-project.github.io/PsyR/reference/print.psyr_ci.md)
+  : Print PsyR confidence-interval results
+- [`print(`*`<psyr_contrast_table>`*`)`](https://psyr-project.github.io/PsyR/reference/print.psyr_contrast_table.md)
+  : Print a PsyR contrast table
+- [`print(`*`<psyr_legacy_anova>`*`)`](https://psyr-project.github.io/PsyR/reference/print.psyr_legacy_anova.md)
+  : Print a Psy legacy ANOVA contrast table
+
+## Critical constants
+
+Critical constants for individual, Bonferroni and post-hoc intervals.
+
+- [`cc_bonf_t()`](https://psyr-project.github.io/PsyR/reference/cc_bonf_t.md)
+  : Compute critical constant using bonferroni t procedure
+- [`cc_ind_t()`](https://psyr-project.github.io/PsyR/reference/cc_ind_t.md)
+  : compute critical constant for individual CI
+- [`cc_ph_b()`](https://psyr-project.github.io/PsyR/reference/cc_ph_b.md)
+  : Critical constant for post-hoc simultaneous between CIs
+- [`cc_ph_bw()`](https://psyr-project.github.io/PsyR/reference/cc_ph_bw.md)
+  : Critical constant for post-hoc simultaneous between x within CIs
+- [`cc_ph_w()`](https://psyr-project.github.io/PsyR/reference/cc_ph_w.md)
+  : Critical constant for simultaneous post-hoc intervals for
+  within-subject contrasts
+- [`cc_smr()`](https://psyr-project.github.io/PsyR/reference/cc_smr.md)
+  : Convert the critical constant for the SMR test into a critical
+  constant for the computation of confidence intervals.
+
+## Distributions
+
+Roy’s greatest characteristic root and the studentized maximum root.
+
+- [`pgcr()`](https://psyr-project.github.io/PsyR/reference/pgcr.md) :
+  Probability calculator for Roy's (1953) Greatest Characteristic Root
+  distribution
+- [`gcr_cdf()`](https://psyr-project.github.io/PsyR/reference/gcr_cdf.md)
+  : Cumulative density function for Roy's (1953) Greatest Characteristic
+  Root distribution
+- [`gcr_crit()`](https://psyr-project.github.io/PsyR/reference/gcr_crit.md)
+  : Find the critical value theta (GCR), given alpha, s, m, & n
+- [`smr_crit()`](https://psyr-project.github.io/PsyR/reference/smr_crit.md)
+  : Compute the critical value for the Studentized Maximum Root (SMR)
+  distribution
+- [`wishartlr_sample()`](https://psyr-project.github.io/PsyR/reference/wishartlr_sample.md)
+  : Simulate largest roots of Wishart matrices
+- [`ibeta()`](https://psyr-project.github.io/PsyR/reference/ibeta.md) :
+  Incomplete beta function
+
+## Helpers
+
+- [`check_contrast_families()`](https://psyr-project.github.io/PsyR/reference/check_contrast_families.md)
+  : Infer or check families for emmeans contrast tables
+
+- [`check_emmeans_model()`](https://psyr-project.github.io/PsyR/reference/check_emmeans_model.md)
+  : Require multivariate emmeans tables for within and mixed families
+
+- [`compute_df()`](https://psyr-project.github.io/PsyR/reference/compute_df.md)
+  : Compute degrees of freedom for the within or between family of
+  contrasts
+
+- [`get_contrast_coefficients()`](https://psyr-project.github.io/PsyR/reference/get_contrast_coefficients.md)
+  :
+
+  Get the contrast coefficient vectors from a list of contrast tables
+  output by emmeans `contrast` function
+
+- [`get_levels()`](https://psyr-project.github.io/PsyR/reference/get_levels.md)
+  : get number of levels in a factor
+
+- [`se_cont()`](https://psyr-project.github.io/PsyR/reference/se_cont.md)
+  : Compute the standard error of a contrast
+
+- [`update_attributes()`](https://psyr-project.github.io/PsyR/reference/update_attributes.md)
+  : Update attributes of contrast table with Psy CI info
+
+## Data sets
+
+- [`anxiety`](https://psyr-project.github.io/PsyR/reference/anxiety.md)
+  : data set looking at treatment outcomes for anxiety
+- [`depression`](https://psyr-project.github.io/PsyR/reference/depression.md)
+  : depression data - 3 x (3)
+- [`distraction`](https://psyr-project.github.io/PsyR/reference/distraction.md)
+  : Distraction data - (3 x 3)
+- [`drive_sleepy`](https://psyr-project.github.io/PsyR/reference/drive_sleepy.md)
+  : Drive sleepy data - 2 x 2
+- [`experience`](https://psyr-project.github.io/PsyR/reference/experience.md)
+  : Experience of therapist data - 3 x 4
+- [`fatigue`](https://psyr-project.github.io/PsyR/reference/fatigue.md)
+  : Fatigue data - single-factor between-subjects
+- [`kevin_within`](https://psyr-project.github.io/PsyR/reference/kevin_within.md)
+  : kevin_within data - single-factor within-subjects
+- [`priming`](https://psyr-project.github.io/PsyR/reference/priming.md)
+  : Priming lexical decision task data - (3 x 3)
+- [`social_anxiety`](https://psyr-project.github.io/PsyR/reference/social_anxiety.md)
+  : social_anxiety data - 3 x (4)
+- [`spacing`](https://psyr-project.github.io/PsyR/reference/spacing.md)
+  : Plant spacing data - 4 x 3
+
+# Articles
+
+### All vignettes
+
+- [Between Subjects 2 x 2 Factorial Design with Simple Effects
+  Contrasts](https://psyr-project.github.io/PsyR/articles/between_subjects_2x2_factorial-w-simple.md):
+- [F-STP and Scheffé SCIs
+  Posthoc](https://psyr-project.github.io/PsyR/articles/F-STP-and-Scheffe-CI-posthoc.md):
+- [GCR Probability
+  Calculator](https://psyr-project.github.io/PsyR/articles/GCR-probability-calculator.md):
+- [J x K Design Allowing Simple Effects
+  Inferences](https://psyr-project.github.io/PsyR/articles/J-K-Design_Analysis-allowing-for-inferences-on-simple-effect-contrasts.md):
+- [Manually Calculating Critical
+  Constants](https://psyr-project.github.io/PsyR/articles/manual-calc_crit-values.md):
+- [Planned Contrast A-B Within-Subjects
+  Design](https://psyr-project.github.io/PsyR/articles/planned-contrast_A-B-within-subjects-design.md):
+- [Planned Contrasts Analysis for Between- x Within-Subjects
+  Designs](https://psyr-project.github.io/PsyR/articles/planned-contrasts_between-within.md):
+- [Planned Contrasts Analysis for Single Factor Within-Subjects
+  Designs](https://psyr-project.github.io/PsyR/articles/planned-contrasts_within-subjects.md):
+- [Planned Factorial Analysis of Mixed Designs with Simple
+  Effects](https://psyr-project.github.io/PsyR/articles/planned-factorial_mixed-designs_simple-effects.md):
+- [Post-Hoc Mixed Between- x Within-Subjects
+  Design](https://psyr-project.github.io/PsyR/articles/post-hoc_mixed-design.md):
+- [Post-Hoc Within-Subjects ANOVA with
+  SCIs](https://psyr-project.github.io/PsyR/articles/post-hoc_within-subjects.md):
+- [Using PsyR to Rescale
+  Contrasts](https://psyr-project.github.io/PsyR/articles/rescale_contrasts_demo.md):
