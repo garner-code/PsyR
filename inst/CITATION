@@ -1,8 +1,8 @@
 bibentry(
-  bibtype = "Package",
-  title = "PsyR",
+  bibtype = "Manual",
+  title = "PsyR: Confidence Intervals for ANOVA Contrasts",
   author = c(
-    person("Kelly", "Garner", "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre")),
+    person("Kelly", "Garner", email = "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre")),
     person("Sadie", "Lane", role = "aut"),
     person("Melanie", "Gleitzman", role = "aut"),
     person("Christopher", "Nolan", role = "aut"),
@@ -11,5 +11,7 @@ bibentry(
     person("Thomas", "Maullin-Sapey", role = "aut"),
     person("Kevin", "Bird", role = "aut")
   ),
-  year = 2027
+  year = 2027,
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/garner-code/PsyR"
 )
