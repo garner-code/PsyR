@@ -74,18 +74,18 @@ analyse your data, please cite it as follows:
 citation("PsyR")
 #> To cite package 'PsyR' in publications use:
 #> 
-#>   Garner K (2026). _PsyR: Confidence Intervals for ANOVA Contrasts_. R
-#>   package version 0.0.0.9000, commit
-#>   3bb468265ed4c98ed304e1ff69873c52bb013d8b,
+#>   Garner K, Lane S, Gleitzman M, Nolan C, Panayi M, Rittmo J,
+#>   Maullin-Sapey T, Bird K (2026). _PsyR: Confidence Intervals for ANOVA
+#>   Contrasts_. R package version 0.1.0,
 #>   <https://psyr-project.github.io/PsyR/>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
 #>   @Manual{,
 #>     title = {PsyR: Confidence Intervals for ANOVA Contrasts},
-#>     author = {Kelly Garner},
+#>     author = {Kelly Garner and Sadie Lane and Melanie Gleitzman and Christopher Nolan and Marios Panayi and Jonathan Rittmo and Thomas Maullin-Sapey and Kevin Bird},
 #>     year = {2026},
-#>     note = {R package version 0.0.0.9000, commit 3bb468265ed4c98ed304e1ff69873c52bb013d8b},
+#>     note = {R package version 0.1.0},
 #>     url = {https://psyr-project.github.io/PsyR/},
 #>   }
 ```
