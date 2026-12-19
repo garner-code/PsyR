@@ -24,13 +24,13 @@ Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}, Chapte
 social_anxiety
 }
 \description{
-The \code{social_anxiety} dataframe contains the results of a 3 x (4) between- x
-within-subjects experiment which assessed a new treatment for social anxiety.
-Here, N = 90 participants were randomly allocated to one of three levels of
-the treatment type factor: a minimum contact control condition, a standard
-treatment, or a new treatment. All participants were then measured on four
-occasions: immediately before treatment, immediately after treatment, at a 3
-month follow-up, and at a 6 month follow-up. The dependent variable is social
-anxiety rating, where a lower score is indicative of lower social anxiety.
+The \code{social_anxiety} dataframe contains the results of a 3 x (4) between-subjects
+by within-subjects factorial experiment that assessed a new treatment for social
+anxiety. Here, \emph{N} = 90 participants were randomly allocated to one of three
+levels of the treatment type factor: a minimum contact control condition, a
+standard treatment, or a new treatment. All participants were then measured
+on four occasions: immediately before treatment, immediately after treatment,
+at a 3 month follow-up, and at a 6 month follow-up. The dependent variable is
+a social anxiety rating, where a lower score is indicative of lower social anxiety.
 }
 \keyword{datasets}

@@ -78,7 +78,7 @@
 "depression"
 #' kevin_within data - single-factor within-subjects
 #'
-#' The `kevin_within` dataframe contains data from a single-factor within-subjects experiment
+#' The `kevin_within` dataframe contains data from a fictional single-factor within-subjects experiment
 #' which assessed the impact of a new treatment on patient wellbeing.
 #' N = 5 participants were recruited, and their wellbeing was measured on
 #' 3 occasions: pre-treatment, post-treatment, and at a 6 month follow-up.
@@ -96,14 +96,14 @@
 "kevin_within"
 #' social_anxiety data - 3 x (4)
 #'
-#' The `social_anxiety` dataframe contains the results of a 3 x (4) between- x
-#' within-subjects experiment which assessed a new treatment for social anxiety.
-#' Here, N = 90 participants were randomly allocated to one of three levels of
-#' the treatment type factor: a minimum contact control condition, a standard
-#' treatment, or a new treatment. All participants were then measured on four
-#' occasions: immediately before treatment, immediately after treatment, at a 3
-#' month follow-up, and at a 6 month follow-up. The dependent variable is social
-#' anxiety rating, where a lower score is indicative of lower social anxiety.
+#' The `social_anxiety` dataframe contains the results of a 3 x (4) between-subjects
+#' by within-subjects factorial experiment that assessed a new treatment for social
+#' anxiety. Here, *N* = 90 participants were randomly allocated to one of three
+#' levels of the treatment type factor: a minimum contact control condition, a
+#' standard treatment, or a new treatment. All participants were then measured
+#' on four occasions: immediately before treatment, immediately after treatment,
+#' at a 3 month follow-up, and at a 6 month follow-up. The dependent variable is
+#' a social anxiety rating, where a lower score is indicative of lower social anxiety.
 #'
 #' @format ## `social_anxiety`
 #' A longform data frame with 360 rows and 4 columns:
@@ -164,7 +164,7 @@
 #'
 #' A simulated data set containing the results of a between-subjects experiment
 #' examining the impact of driver fatigue on driving errors, where a higher
-#' score is indicative of poorer performance. Participants were assigned to one
+#' score is indicative of poorer performance. Participants were randomly assigned to one
 #' of 4 levels of driver fatigue: Alert, Mild, Moderate, and Extreme.
 #'
 #' @format ## `fatigue`

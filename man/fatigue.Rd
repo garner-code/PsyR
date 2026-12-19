@@ -25,7 +25,7 @@ fatigue
 \description{
 A simulated data set containing the results of a between-subjects experiment
 examining the impact of driver fatigue on driving errors, where a higher
-score is indicative of poorer performance. Participants were assigned to one
+score is indicative of poorer performance. Participants were randomly assigned to one
 of 4 levels of driver fatigue: Alert, Mild, Moderate, and Extreme.
 }
 \keyword{datasets}

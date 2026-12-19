@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to conduct a planned contrasts analysis of a single factor within-subjects design using a multivariate model [@bird2002]. Specifically, this vignette highlights how one may use PsyR to create Simultaneous Confidence Intervals (SCIs) which allow a researcher to better understand the directionality and magnitude of an effect captured by a given contrast.
+The following is a vignette to demonstrate how to conduct a planned contrasts analysis of a single factor within-subjects design using a multivariate model [@bird2002]. Specifically, this vignette highlights how one may use PsyR to create Simultaneous Confidence Intervals (SCIs) which allow a researcher to better understand the directionality and magnitude of an effect captured by a given contrast.
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -132,7 +132,7 @@ wthn_fx |>
   flextable::width(j = 1, width = 3, unit = "cm")
 ```
 
-Finally, let's call `psyci()` to generate our SCIs. Within `psyci()`, specify the following:
+Finally, let's call `PsyR::psyci()` to generate our SCIs. Within `PsyR::psyci()`, specify the following:
 
 - The model is the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -140,7 +140,7 @@ Finally, let's call `psyci()` to generate our SCIs. Within `psyci()`, specify th
 
 - The method is set as "bf" to indicate a Bonferroni adjustment should be enacted.
 
-Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `PsyR::psyci()` function call.
 
 ```{r, get_cis}
 output <- psyci(

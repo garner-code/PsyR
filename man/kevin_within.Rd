@@ -24,7 +24,7 @@ Bird, K. D. (2004). \emph{Analysis of Variance via Confidence Intervals}. Sage P
 kevin_within
 }
 \description{
-The \code{kevin_within} dataframe contains data from a single-factor within-subjects experiment
+The \code{kevin_within} dataframe contains data from a fictional single-factor within-subjects experiment
 which assessed the impact of a new treatment on patient wellbeing.
 N = 5 participants were recruited, and their wellbeing was measured on
 3 occasions: pre-treatment, post-treatment, and at a 6 month follow-up.

@@ -7,7 +7,7 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-A vignette to demonstrate how to conduct a planned analysis with simple effects contrasts of a between- x within-subjects design. Specifically, this vignette highlights how one may use PsyR to create Simultaneous Confidence Intervals (SCIs) which allow a researcher to better understand the magnitude and directionality of an effect captured by a contrast.
+The following is a vignette to demonstrate how to conduct a planned analysis with simple effects contrasts of a between- x within-subjects design. Specifically, this vignette highlights how one may use PsyR to create Simultaneous Confidence Intervals (SCIs) which allow a researcher to better understand the magnitude and directionality of an effect captured by a contrast.
 
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
@@ -304,7 +304,7 @@ btwn_sfx |>
 
 To generate SCIs relevant to each contrast within our planned analysis, let's do the following. First, create the object `all_fx`, within which we will store a `base::list()` that contains statistical output pertaining to all contrasts of interest within our all factorial family. Next, create `alphas`, which will take in a list of alphas of $m$ length, where $m$ = 3 = the number of families in our analysis. Here, ⍺ will be set at $m · ⍺ = 3 · .05 = .15$. Finally, we must define `family_group`. Note that while PsyR generally infers the family and participating factors for every original emmgrid, the family_group argument must be manually defined when conducting an all-factorial simple effects analysis. To do so, call `base::rep()` to generate the string "all_factorial" a number of times equal to the length of `all_fx` (3).
 
-Next, we will call psyci() and input the following.
+Next, we will call `PsyR::psyci()` and input the following.
 
 - The model is set as the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 

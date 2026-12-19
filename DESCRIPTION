@@ -2,7 +2,7 @@ Package: PsyR
 Title: Confidence Intervals for ANOVA Contrasts
 Version: 0.1.0
 Authors@R: c(
-    person("Kelly", "Garner", , "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre"),
+    person("Kelly", "Garner", email = "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-0690-6941")),
     person("Sadie", "Lane", role = "aut",
            comment = c(ORCID = "0009-0007-6359-8264")),

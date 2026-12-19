@@ -35,7 +35,7 @@ been submitted, accepted, and made available on CRAN and its mirrors.
 
 ## Cheat Sheet
 
-[Download the PsyR cheat sheet](inst/doc/psyr-cheatsheet.pdf).
+[Download the PsyR cheat sheet here](inst/doc/psyr-cheatsheet.pdf)
 
 ## Classic Workflow
 

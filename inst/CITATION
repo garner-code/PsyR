@@ -1,0 +1,15 @@
+bibentry(
+  bibtype = "Package",
+  title = "PsyR",
+  author = c(
+    person("Kelly", "Garner", "kelly.grace.garner@unsw.edu.au", role = c("aut", "cre")),
+    person("Sadie", "Lane", role = "aut"),
+    person("Melanie", "Gleitzman", role = "aut"),
+    person("Christopher", "Nolan", role = "aut"),
+    person("Marios", "Panayi", role = "aut"),
+    person("Jonathan", "Rittmo", role = "aut"),
+    person("Thomas", "Maullin-Sapey", role = "aut"),
+    person("Kevin", "Bird", role = "aut")
+  ),
+  year = 2027
+)

@@ -48,7 +48,7 @@ library(ggplot2)
 
 ## The Data
 
-The `social_anxiety` dataframe contains the results of a 3 x (4) between- x within-subjects experiment which assessed a new treatment for social anxiety. Here, *N* = 90 participants were randomly allocated to one of three levels of the treatment type factor: a minimum contact control condition, a standard treatment, or a new treatment. All participants were then measured on four occasions: immediately before treatment, immediately after treatment, at a 3 month follow-up, and at a 6 month follow-up. The dependent variable is social anxiety rating, where a lower score is indicative of lower social anxiety.
+The `social_anxiety` dataframe contains the results of a 3 x (4) between-subjects by within-subjects factorial experiment that assessed a new treatment for social anxiety. Here, N = 90 participants were randomly allocated to one of three levels of the treatment type factor: a minimum contact control condition, a standard treatment, or a new treatment. All participants were then measured on four occasions: immediately before treatment, immediately after treatment, at a 3 month follow-up, and at a 6 month follow-up. The dependent variable is a social anxiety rating, where a lower score is indicative of lower social anxiety.
 
 Let's load the data, then call the `head()` function to print the first 5 rows.
 
@@ -247,7 +247,7 @@ int_fx |>
 
 To demonstrate the benefits of a post-hoc method, we must first showcase a planned analysis. This is to highlight that, compared to a planned analysis, a post-hoc analysis accepts a loss of statistical power in exchange for greater flexibility. Here we replicate the Bonferroni correction first presented in chapter 7 of @bird2004. To do so, let's create the `all_fx` object which is a `base::list()` of the three contrast tables previously made.
 
-Next, call `psyci()` with the following arguments.
+Next, call `PsyR::psyci()` with the following arguments.
 
 - The model is the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -255,7 +255,7 @@ Next, call `psyci()` with the following arguments.
 
 - The method is set as "bf", creating SCIs (estimate ± SE · cc) using the Bonferroni-t procedure.
 
-Note that PsyR will automatically adjust ⍺ per contrast so as to control the FWER at ⍺ = .05. Also note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `psyci()` function call.
+Note that PsyR will automatically adjust ⍺ per contrast so as to control the FWER at ⍺ = .05. Also note that PsyR infers the family and participating factors for every original `emmGrid`, and as such there is no need to specify these features in the `PsyR::psyci()` function call.
 
 ```{r, bon, message = FALSE, warning = FALSE}
 all_fx <- list(win_fx, btwn_fx, int_fx)

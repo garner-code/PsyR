@@ -15,7 +15,7 @@ flextable::set_flextable_defaults(
 )
 ```
 
-A vignette to demonstrate a planned contrast analysis for 2 x 2 between-subjects designs with simple effects, as described in chapter 4 of @bird2004. Specifically, PsyR will be used to generate Simultaneous Confidence Intervals (SCIs) for each contrast of interest, from which one can better understand the magnitude and directionality of an effect captured by a contrast.
+The following is a vignette to demonstrate a planned contrast analysis for 2 x 2 between-subjects designs with simple effects, as described in chapter 4 of @bird2004. Specifically, PsyR will be used to generate Simultaneous Confidence Intervals (SCIs) for each contrast of interest, from which one can better understand the magnitude and directionality of an effect captured by a contrast.
 
 ## The Packages
 
@@ -184,11 +184,11 @@ sdep_simp_fx |>
   flextable::flextable()
 ```
 
-Finally, let's apply the SMR correction to all our contrasts and produce their corresponding SCIs. To do so, we first need to create the `all_fx` and `alphas` objects. `all_fx` will take in a vector containing all contrasts tables of interest, and `alphas` will be set at the nominal ⍺ = .05. Note that ⍺ levels will be be adjusted by the `psyci()` function to ensure the appropriate alpha is used per contrast.
+Finally, let's apply the SMR correction to all our contrasts and produce their corresponding SCIs. To do so, we first need to create the `all_fx` and `alphas` objects. `all_fx` will take in a vector containing all contrasts tables of interest, and `alphas` will be set at the nominal ⍺ = .05. Note that ⍺ levels will be be adjusted by the `PsyR::psyci()` function to ensure the appropriate alpha is used per contrast.
 
 Next, create the object `smr_params` using the `base::list()` function. Within the function call, set `p` and `q` according to the guidelines on page 359 of @bird2005. For the purposes of replication, you may opt to set values for `n_sim` and `seed`.
 
-Finally, create the `output` object by calling `psyci()`, where:
+Finally, create the `output` object by calling `PsyR::psyci()`, where:
 
 - The model is set as the previously made `aov_out` object, where the model must be made using the afex package (and of class afex_aov).
 
@@ -196,7 +196,7 @@ Finally, create the `output` object by calling `psyci()`, where:
 
 - The method is set as "smr", constructing confidence intervals according to the SMR method set out in pages 359 - 360 of @bird2005.
 
-- Alpha is set at `alphas` (both here and by default), indicating the desired type I error rate. The `psyci()` function will adjust the nominal ⍺ to be appropriate per contrast so as to indirectly control the FWER \< .05.
+- Alpha is set at `alphas` (both here and by default), indicating the desired type I error rate. The `PsyR::psyci()` function will adjust the nominal ⍺ to be appropriate per contrast so as to indirectly control the FWER \< .05.
 
 ```{r, SMR_correction}
 all_fx <- c(mfx, int, nvh_simp_fx, sdep_simp_fx) 
