@@ -1,0 +1,55 @@
+url: https://psyr-project.github.io/PsyR/
+
+template:
+  bootstrap: 5
+
+home:
+  links:
+  - text: Cheat sheet (PDF)
+    href: https://github.com/psyr-project/PsyR/raw/main/inst/doc/psyr-cheatsheet.pdf
+
+reference:
+- title: Main workflow
+  desc: Rescale contrasts and compute simultaneous confidence intervals.
+  contents:
+  - psyci
+  - rescale_contrasts
+  - get_cis
+  - compute_contrast_ci
+  - compute_contrast_p_value
+  - algina_keselman_ci
+  - starts_with("print.")
+- title: Critical constants
+  desc: Critical constants for individual, Bonferroni and post-hoc intervals.
+  contents:
+  - starts_with("cc_")
+- title: Distributions
+  desc: Roy's greatest characteristic root and the studentized maximum root.
+  contents:
+  - pgcr
+  - gcr_cdf
+  - gcr_crit
+  - smr_crit
+  - wishartlr_sample
+  - ibeta
+- title: Helpers
+  contents:
+  - check_contrast_families
+  - check_emmeans_model
+  - compute_df
+  - get_contrast_coefficients
+  - get_levels
+  - se_cont
+  - update_attributes
+- title: Data sets
+  contents:
+  - anxiety
+  - depression
+  - distraction
+  - drive_sleepy
+  - experience
+  - fatigue
+  - kevin_within
+  - priming
+  - social_anxiety
+  - spacing

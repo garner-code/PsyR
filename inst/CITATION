@@ -11,7 +11,7 @@ bibentry(
     person("Thomas", "Maullin-Sapey", role = "aut"),
     person("Kevin", "Bird", role = "aut")
   ),
-  year = 2027,
+  year = format(Sys.Date(), "%Y"),
   note = paste("R package version", meta$Version),
-  url = "https://github.com/garner-code/PsyR"
+  url = "https://psyr-project.github.io/PsyR/"
 )

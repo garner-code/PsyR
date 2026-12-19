@@ -13,8 +13,9 @@ Computes simultaneous confidence intervals for planned and post-hoc contrasts in
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/garner-code/PsyR}
-  \item Report bugs at \url{https://github.com/garner-code/PsyR/issues}
+  \item \url{https://psyr-project.github.io/PsyR/}
+  \item \url{https://github.com/psyr-project/PsyR}
+  \item Report bugs at \url{https://github.com/psyr-project/PsyR/issues}
 }
 
 }

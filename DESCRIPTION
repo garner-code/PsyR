@@ -32,8 +32,8 @@ Description: Computes simultaneous confidence intervals for planned and
     and Keselman (2003) <doi:10.1177/0013164403256358>. The package
     re-implements in R the analyses of the 'Psy' program developed at the
     University of New South Wales.
-URL: https://github.com/garner-code/PsyR
-BugReports: https://github.com/garner-code/PsyR/issues
+URL: https://psyr-project.github.io/PsyR/, https://github.com/psyr-project/PsyR
+BugReports: https://github.com/psyr-project/PsyR/issues
 License: MIT + file LICENSE
 Depends: 
     R (>= 3.5)
