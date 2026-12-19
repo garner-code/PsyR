@@ -19,21 +19,21 @@ knitr::opts_chunk$set(
 # PsyR
 
 <!-- badges: start -->
-
+[![R-CMD-check](https://github.com/psyr-project/PsyR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/psyr-project/PsyR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 PsyR utilises procedures described by @bird2002 to compute simultaneous confidence intervals for planned and post-hoc contrasts from ANOVA models. Simultaneous confidence intervals give a researcher greater insight into the magnitude of an effect captured by a contrast. This can allow for more nuanced interpretation of results with respect to directionality and effect size.
 
 ## Installation
 
-PsyR is currently a development package and is not yet available on CRAN. Install it from [GitHub](https://github.com/garner-code/PsyR):
+PsyR is not yet available on CRAN. Install the development version from [GitHub](https://github.com/psyr-project/PsyR):
 
 ```{r, eval = FALSE}
 install.packages("pak") # Run once to install the installer.
-pak::pak("garner-code/PsyR")
+pak::pak("psyr-project/PsyR")
 ```
 
-The development version may contain bugs. Installation requires internet access and access to the GitHub repository; a private repository requires an authorised GitHub account. PsyR's required R package dependencies are installed automatically, although some dependencies may require system libraries or build tools when installed from source.
+Alternatively, use `remotes::install_github("psyr-project/PsyR")`. PsyR's required R package dependencies are installed automatically, although some dependencies may require system libraries or build tools when installed from source. Installing from GitHub does not build the vignettes; the tutorials are available on the [package website](https://psyr-project.github.io/PsyR/).
 
 `install.packages("PsyR")` will work with CRAN only after a release has been submitted, accepted, and made available on CRAN and its mirrors.
 
@@ -67,11 +67,11 @@ citation("PsyR")
 
 ## Tutorials
 
-For an in depth tutorial of how to use PsyR, see [Simultaneous Confidence Intervals for Coherent Hypothesis Testing in Between--Within Factorial Designs: A Tutorial Using the R Package PsyR](eventual_link). For code examples of how to conduct various types of analyses using PsyR, see the "articles" tab.
+For an in depth tutorial of how to use PsyR, see *Simultaneous Confidence Intervals for Coherent Hypothesis Testing in Between--Within Factorial Designs: A Tutorial Using the R Package PsyR* (forthcoming). For code examples of how to conduct various types of analyses using PsyR, see the [articles](https://psyr-project.github.io/PsyR/articles/) on the package website.
 
 ## Getting Help
 
-To report a bug, create an issue on [GitHub](https://github.com/garner-code/PsyR/issues).
+To report a bug, create an issue on [GitHub](https://github.com/psyr-project/PsyR/issues).
 
 ------------------------------------------------------------------------
 

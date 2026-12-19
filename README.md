@@ -5,6 +5,7 @@
 
 <!-- badges: start -->
 
+[![R-CMD-check](https://github.com/psyr-project/PsyR/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/psyr-project/PsyR/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
 PsyR utilises procedures described by Bird (2002) to compute
@@ -16,19 +17,20 @@ to directionality and effect size.
 
 ## Installation
 
-PsyR is currently a development package and is not yet available on
-CRAN. Install it from [GitHub](https://github.com/garner-code/PsyR):
+PsyR is not yet available on CRAN. Install the development version from
+[GitHub](https://github.com/psyr-project/PsyR):
 
 ``` r
 install.packages("pak") # Run once to install the installer.
-pak::pak("garner-code/PsyR")
+pak::pak("psyr-project/PsyR")
 ```
 
-The development version may contain bugs. Installation requires internet
-access and access to the GitHub repository; a private repository
-requires an authorised GitHub account. PsyR’s required R package
-dependencies are installed automatically, although some dependencies may
-require system libraries or build tools when installed from source.
+Alternatively, use `remotes::install_github("psyr-project/PsyR")`.
+PsyR’s required R package dependencies are installed automatically,
+although some dependencies may require system libraries or build tools
+when installed from source. Installing from GitHub does not build the
+vignettes; the tutorials are available on the [package
+website](https://psyr-project.github.io/PsyR/).
 
 `install.packages("PsyR")` will work with CRAN only after a release has
 been submitted, accepted, and made available on CRAN and its mirrors.
@@ -72,7 +74,7 @@ citation("PsyR")
 #>   Garner K (2026). _PsyR: Confidence Intervals for ANOVA Contrasts_. R
 #>   package version 0.0.0.9000, commit
 #>   3bb468265ed4c98ed304e1ff69873c52bb013d8b,
-#>   <https://github.com/garner-code/PsyR>.
+#>   <https://psyr-project.github.io/PsyR/>.
 #> 
 #> A BibTeX entry for LaTeX users is
 #> 
@@ -81,22 +83,24 @@ citation("PsyR")
 #>     author = {Kelly Garner},
 #>     year = {2026},
 #>     note = {R package version 0.0.0.9000, commit 3bb468265ed4c98ed304e1ff69873c52bb013d8b},
-#>     url = {https://github.com/garner-code/PsyR},
+#>     url = {https://psyr-project.github.io/PsyR/},
 #>   }
 ```
 
 ## Tutorials
 
-For an in depth tutorial of how to use PsyR, see [Simultaneous
+For an in depth tutorial of how to use PsyR, see *Simultaneous
 Confidence Intervals for Coherent Hypothesis Testing in Between–Within
-Factorial Designs: A Tutorial Using the R Package PsyR](eventual_link).
+Factorial Designs: A Tutorial Using the R Package PsyR* (forthcoming).
 For code examples of how to conduct various types of analyses using
-PsyR, see the “articles” tab.
+PsyR, see the
+[articles](https://psyr-project.github.io/PsyR/articles/) on the package
+website.
 
 ## Getting Help
 
 To report a bug, create an issue on
-[GitHub](https://github.com/garner-code/PsyR/issues).
+[GitHub](https://github.com/psyr-project/PsyR/issues).
 
 ------------------------------------------------------------------------
 
