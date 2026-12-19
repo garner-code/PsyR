@@ -8,7 +8,7 @@ vignette: >
 bibliography: references.bib
 ---
 
-A vignette to demonstrate how to use PsyR to conduct a Post-Hoc Analysis of Variance with Simultaneous Confidence Intervals (SCIs) in a mixed between- x within-subjects design, as in chapter 7 of @bird2004. Specifically, PsyR will be used to construct SCIs which allow a researcher to better understand the directionality and magnitude of an effect captured by a given contrast.
+The following is a vignette to demonstrate how to use PsyR to conduct a Post-Hoc Analysis of Variance with Simultaneous Confidence Intervals (SCIs) in a mixed between- x within-subjects design, as in chapter 7 of @bird2004. Specifically, PsyR will be used to construct SCIs which allow a researcher to better understand the directionality and magnitude of an effect captured by a given contrast.
 
 The method demonstrated in this vignette defines and analyses 3 families. In doing so, contrast F criticals and critical constants are defined according to their family's critical value, ensuring that the Family Wise Error Rate (FWER) is controlled at ⍺. The families are as follows:
 
